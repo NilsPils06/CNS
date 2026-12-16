@@ -53,6 +53,7 @@
               opencv-python
               requests
               sympy
+              scapy
             ]))
           ];
 
