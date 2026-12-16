@@ -1,0 +1,65 @@
+[keyboxd]
+---------
+pub   rsa2048 2026-12-02 [SCEAR]
+      0595D041A21AC29D7426B93298F98BA8F6F5C517
+uid           [ unknown] WoT Events Team <events@wot.ctf>
+sig!3        98F98BA8F6F5C517 2026-12-02  [self-signature]
+sig!         22A4061535168455 2026-12-02  WoT Legacy Signer <legacy@wot.ctf>
+sub   rsa2048 2026-12-02 [SEA]
+sig!         98F98BA8F6F5C517 2026-12-02  [self-signature]
+
+pub   rsa2048 2026-12-02 [SCEAR]
+      37C1270A991F1678154A77AC221814FD5B868FC9
+uid           [ unknown] WoT Level 3 Reviewer <level3@wot.ctf>
+sig!3        221814FD5B868FC9 2026-12-02  [self-signature]
+sig!         5784EB03EF8A60CF 2026-12-02  WoT Level 2 Reviewer <level2@wot.ctf>
+sub   rsa2048 2026-12-02 [SEA]
+sig!         221814FD5B868FC9 2026-12-02  [self-signature]
+
+pub   rsa2048 2026-12-02 [SCEAR]
+      777794A596D47B7CD021CEA3CD8F65DEE2610F1E
+uid           [ unknown] WoT Root Authority <root@wot.ctf>
+sig!3        CD8F65DEE2610F1E 2026-12-02  [self-signature]
+sub   rsa2048 2026-12-02 [SEA]
+sig!         CD8F65DEE2610F1E 2026-12-02  [self-signature]
+
+pub   rsa2048 2026-12-02 [SCEAR]
+      BBC660E43DE2E1E9C5EBC13989CEF46E3EAF4143
+uid           [ unknown] WoT Level 3 Backup <backup@wot.ctf>
+sig!3        89CEF46E3EAF4143 2026-12-02  [self-signature]
+sig!         98F98BA8F6F5C517 2026-12-02  WoT Events Team <events@wot.ctf>
+sub   rsa2048 2026-12-02 [SEA]
+sig!         89CEF46E3EAF4143 2026-12-02  [self-signature]
+
+pub   rsa2048 2026-12-02 [SCEAR]
+      E7044A8964C048574FBC114825B0E4D7467A0586
+uid           [ unknown] WoT Level 1 Reviewer <level1@wot.ctf>
+sig!3        25B0E4D7467A0586 2026-12-02  [self-signature]
+sig!         CD8F65DEE2610F1E 2026-12-02  WoT Root Authority <root@wot.ctf>
+sub   rsa2048 2026-12-02 [SEA]
+sig!         25B0E4D7467A0586 2026-12-02  [self-signature]
+
+pub   rsa2048 2026-12-02 [SCEAR]
+      E7FB3CE8CAEACFC5EB1D7AEA5784EB03EF8A60CF
+uid           [ unknown] WoT Level 2 Reviewer <level2@wot.ctf>
+sig!3        5784EB03EF8A60CF 2026-12-02  [self-signature]
+sig!         25B0E4D7467A0586 2026-12-02  WoT Level 1 Reviewer <level1@wot.ctf>
+sub   rsa2048 2026-12-02 [SEA]
+sig!         5784EB03EF8A60CF 2026-12-02  [self-signature]
+
+pub   rsa2048 2026-12-02 [SCEAR]
+      E8E4728F296116EDB26F1478D591A425AB73CF88
+uid           [ unknown] WoT Archive Mirror <mirror@wot.ctf>
+sig!3        D591A425AB73CF88 2026-12-02  [self-signature]
+sig!         89CEF46E3EAF4143 2026-12-02  WoT Level 3 Backup <backup@wot.ctf>
+sub   rsa2048 2026-12-02 [SEA]
+sig!         D591A425AB73CF88 2026-12-02  [self-signature]
+
+pub   rsa2048 2026-12-02 [SCEAR]
+      ED5ECD5ABF654E7A17708A5522A4061535168455
+uid           [ unknown] WoT Legacy Signer <legacy@wot.ctf>
+sig!3        22A4061535168455 2026-12-02  [self-signature]
+sig!         D591A425AB73CF88 2026-12-02  WoT Archive Mirror <mirror@wot.ctf>
+sub   rsa2048 2026-12-02 [SEA]
+sig!         22A4061535168455 2026-12-02  [self-signature]
+
