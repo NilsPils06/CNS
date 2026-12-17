@@ -632,7 +632,7 @@
     </div>
 
     <div id="cardsContainer">
-<article class="card" id="triage-matrix" data-cat="triage" data-tags="triage overzicht checklist herken aes des rsa elgamal dsa tls ssh wpa2 gpg sql jwt hmac cbc ctr">
+<article class="card" id="triage-matrix" data-cat="triage" data-tags="triage overzicht checklist herken aes des rsa elgamal dsa tls heartbleed heartbeat ssh wpa2 gpg sql jwt hmac cbc ctr">
   <div class="card-header">
     <div class="card-title-wrap">
       <h2>🎯 Snelle Triage: Herken de Opgave → Kies de Methode</h2>
@@ -670,6 +670,7 @@
     <tr><td><strong>Public Key Directory</strong> / ongeauthenticeerde DH</td><td><strong>Key Registratie / MitM</strong> (eigen sleutelpaar registreren)</td><td><a class="jump-link" href="#trust-directory">Mutual Trust</a></td><td><code>session2/PhoneBook</code></td></tr>
     <tr><td><strong>CBC decryptie-oracle</strong> die geldige/ongeldige PKCS#7 padding meldt</td><td><strong>CBC Padding Oracle</strong> (<code>I2[L] = C1'[L] ⊕ pad</code>)</td><td><a class="jump-link" href="#net-tls">TLS &amp; POODLE</a></td><td><em>Part 6 slides</em></td></tr>
     <tr><td><strong>TLS PCAP</strong> met RSA key exchange + zwakke RSA key</td><td><strong>Factoriseer N → PEM → Wireshark TLS keylist</strong></td><td><a class="jump-link" href="#net-tls">TLS &amp; HTTPS</a></td><td><code>session3/HTTPS</code></td></tr>
+    <tr><td><strong>Legacy TLS endpoint</strong> met Heartbeat extensie (RFC 6520 / <code>0x000f</code>)</td><td><strong>TLS Record Layer &amp; RFC 6520 Heartbeat analyse</strong> (zie ook je eigen repo-map)</td><td><a class="jump-link" href="#net-tls">TLS &amp; Heartbeat</a></td><td><code>session3/MyHeartOnlyBleedsForYou</code></td></tr>
     <tr><td><strong>SSH PCAP</strong> met kleine DH exponent (bv. 32-bit)</td><td><strong>Baby-Step Giant-Step (BSGS)</strong> + SSH key derivation + AES-CTR</td><td><a class="jump-link" href="#net-ssh">SSH</a></td><td><code>session3/SSH</code></td></tr>
     <tr><td><strong>WPA2-PSK PCAP</strong> (4-way handshake) + woordenlijst</td><td><strong>PBKDF2 + PRF-512 + EAPOL MIC check</strong> → Wireshark decrypt</td><td><a class="jump-link" href="#net-wifi">Wi-Fi / WPA2</a></td><td><code>session3/Handshake</code></td></tr>
     <tr><td><strong>OpenPGP</strong> (<code>.asc</code>, <code>.sig</code>, keyring, vaults)</td><td><strong>GPG Detached Verify &amp; Web of Trust keten</strong></td><td><a class="jump-link" href="#net-pgp">PGP &amp; S/MIME</a></td><td><code>TamperedAttachment</code> / <code>WebOfTrust</code></td></tr>
@@ -678,7 +679,7 @@
   </tbody>
 </table>
 
-    <div class="tags-line">Tags: triage, overzicht, checklist, herken, aes, des, rsa, elgamal, dsa, tls, ssh, wpa2, gpg, sql, jwt, hmac, cbc, ctr</div>
+    <div class="tags-line">Tags: triage, overzicht, checklist, herken, aes, des, rsa, elgamal, dsa, tls, heartbleed, heartbeat, ssh, wpa2, gpg, sql, jwt, hmac, cbc, ctr</div>
   </div>
 </article>
 
@@ -1695,20 +1696,20 @@ def verify_eapol_mic(kck: bytes, eapol_raw: bytes) -&gt; bool:
   </div>
 </article>
 
-<article class="card" id="net-tls" data-cat="network" data-tags="tls ssl https handshake prf master secret poodle padding oracle cbc pkcs7 heartbeat rfc6520 wireshark">
+<article class="card" id="net-tls" data-cat="network" data-tags="tls ssl https handshake prf master secret poodle padding oracle cbc pkcs7 heartbeat heartbleed cve-2014-0160 rfc6520 0x000f record layer wireshark myheartonlybleedsforyou">
   <div class="card-header">
     <div class="card-title-wrap">
       <h2>🔒 TLS / HTTPS, CBC Padding Oracle (POODLE) & RFC 6520 Heartbeat</h2>
-      <p class="card-sub">TLS Record Layer, Handshake, RSA→PEM decryptie, Padding Oracle formules & Heartbeat structuur</p>
+      <p class="card-sub">TLS Record Layer, Handshake, RSA→PEM decryptie, Padding Oracle formules & Heartbleed/Heartbeat theorie</p>
     </div>
-    <div class="badges"><span class="badge b-net">Part 6</span><span class="badge b-ex">HTTPS</span><span class="badge b-ex">TLS</span></div>
+    <div class="badges"><span class="badge b-net">Part 6</span><span class="badge b-ex">HTTPS</span><span class="badge b-ex">MyHeartOnlyBleedsForYou</span></div>
   </div>
   <div class="card-body">
 
 <h3>1. TLS Architectuur &amp; Handshake (Part 6 slides p. 58–73)</h3>
 <ul>
-  <li><strong>TLS Record Layer header (5 bytes):</strong> <code>[ContentType: 1B][Version: 2B][Length: 2B]</code>. ContentTypes: <code>20</code> ChangeCipherSpec, <code>21</code> Alert, <code>22</code> Handshake, <code>23</code> ApplicationData, <code>24</code> Heartbeat. Max fragment = <code>2¹⁴ = 16384</code> bytes.</li>
-  <li><strong>4 Handshake fases:</strong> (1) ClientHello / ServerHello (cipher suite, randoms), (2) Server Certificate / KeyExchange / ServerHelloDone, (3) ClientKeyExchange (<code>pre_master_secret</code> via RSA of DH) + optioneel ClientCert, (4) ChangeCipherSpec + Finished.</li>
+  <li><strong>TLS Record Layer header (5 bytes):</strong> <code>[ContentType: 1B][Version: 2B][Length: 2B]</code>. ContentTypes: <code>20 (0x14)</code> ChangeCipherSpec, <code>21 (0x15)</code> Alert, <code>22 (0x16)</code> Handshake, <code>23 (0x17)</code> ApplicationData, <code>24 (0x18)</code> Heartbeat. Versies: TLS 1.0 = <code>0x0301</code>, TLS 1.1 = <code>0x0302</code>, TLS 1.2 = <code>0x0303</code>. Max fragment = <code>2¹⁴ = 16384</code> bytes.</li>
+  <li><strong>4 Handshake fases:</strong> (1) ClientHello / ServerHello (cipher suite, randoms, extensies zoals <code>0x000f</code> Heartbeat), (2) Server Certificate / KeyExchange / ServerHelloDone (handshake type <code>0x0e</code>), (3) ClientKeyExchange (<code>pre_master_secret</code> via RSA of DH) + optioneel ClientCert, (4) ChangeCipherSpec + Finished.</li>
   <li><strong>Sleutelafleiding:</strong> <code>pre_master_secret</code> → via <strong>PRF</strong> → 48-byte <code>master_secret</code> → via PRF → client/server write MAC secrets, write keys en IV's.</li>
   <li><strong>HTTPS PCAP met zwakke RSA key (<code>session3/HTTPS</code>):</strong> haal modulus <code>N</code> en <code>e</code> uit Server Certificate in Wireshark → factoriseer <code>N</code> (bv. Fermat) → exporteer <code>private.pem</code> → laad in Wireshark TLS RSA keys list.</li>
 </ul>
@@ -1718,14 +1719,37 @@ def verify_eapol_mic(kck: bytes, eapol_raw: bytes) -&gt; bool:
 <div class="formula">I2[L] = C1'[L] ⊕ pad_byte     |     P2[L] = C1[L] ⊕ I2[L]</div>
 <p><em>Voorbeeld uit slides p. 81:</em> gegeven <code>C1[L] = 0x24</code> en valide 1-byte padding (<code>0x01</code>) bij <code>C1'[L] = 0x94</code> → <code>I2[L] = 0x94 ⊕ 0x01 = 0x95</code> → <code>P2[L] = 0x24 ⊕ 0x95 = 0xB1</code>. Voor byte <code>L-1</code> zet je <code>C1'[L] = I2[L] ⊕ 0x02</code> en varieer je <code>C1'[L-1]</code> (gebruik ook de <strong>⚡ Tools → PO Byte</strong> calculator bovenaan!).</p>
 
-<h3>3. TLS Heartbeat Extension (RFC 6520, Part 6 slides p. 75)</h3>
+<h3>3. TLS Heartbeat Extension &amp; Heartbleed Theorie (RFC 6520, Part 6 slides p. 75)</h3>
 <ul>
-  <li><strong>Structuur van een HeartbeatMessage (ContentType <code>24</code> = <code>0x18</code>):</strong> <code>[type: 1B (1=Req, 2=Resp)][payload_length: 2B][payload: N bytes][padding: ≥16B]</code>.</li>
-  <li><strong>Oorzaak OpenSSL 1.0.1 bug (slides p. 75):</strong> ontbrekende lengtecontrole voor <code>memcpy(bp, pl, payloadsize)</code> waardoor een te groot opgegeven <code>payload_length</code> ervoor zorgde dat geheugen voorbij de werkelijke payload teruggekopieerd werd.</li>
-  <li><strong>Let op met Python <code>ssl</code>:</strong> Python's high-level <code>ssl</code> module abstraheert de TLS Record Layer weg; ruwe record-inspectie vereist directe parsing van de 5-byte TLS record header over een TCP-socket.</li>
+  <li><strong>ClientHello extensie:</strong> Heartbeat extensie-ID = <code>0x000f</code>, lengte <code>0x0001</code>, mode <code>0x01</code> (<code>peer_allowed_to_send</code>).</li>
+  <li><strong>HeartbeatMessage structuur (ContentType <code>24</code> = <code>0x18</code>):</strong> <code>[type: 1B (1=Req, 2=Resp)][payload_length: 2B][payload: N bytes][padding: ≥16B]</code>.</li>
+  <li><strong>Oorzaak OpenSSL 1.0.1 bug (CVE-2014-0160):</strong> ontbrekende lengtecontrole voor <code>memcpy(bp, pl, payloadsize)</code> waardoor een te groot opgegeven <code>payload_length</code> geheugen voorbij de eigenlijke payload terugkopieerde.</li>
+  <li><strong>Patch / Validatie:</strong> controleer strikt <code>1 + 2 + payload_length + 16 &lt;= record_length</code> en verwerp ongeldige records stilzwijgend.</li>
+  <li><strong>Eigen lab-map:</strong> zie <code>session3/MyHeartOnlyBleedsForYou/</code> in je repo voor je eigen lab-oplossing en analysebestanden.</li>
 </ul>
+<div class="code-block"><div class="code-bar"><span>TLS Record Layer &amp; Binary Dump Inspector (RFC 5246 / RFC 6520)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import re, struct
 
-    <div class="tags-line">Tags: tls, ssl, https, handshake, prf, master secret, poodle, padding oracle, cbc, pkcs7, heartbeat, rfc6520, wireshark</div>
+TLS_TYPES = {20: &quot;ChangeCipherSpec&quot;, 21: &quot;Alert&quot;, 22: &quot;Handshake&quot;, 23: &quot;AppData&quot;, 24: &quot;Heartbeat&quot;}
+
+def parse_tls_records(buf: bytes):
+    &quot;&quot;&quot;Parseert een aaneengesloten buffer van 5-byte TLS record headers + payloads.&quot;&quot;&quot;
+    pos, records = 0, []
+    while pos + 5 &lt;= len(buf):
+        ctype, maj, minor, length = struct.unpack(&quot;!BBBH&quot;, buf[pos:pos + 5])
+        payload = buf[pos + 5 : pos + 5 + length]
+        records.append((TLS_TYPES.get(ctype, hex(ctype)), f&quot;{maj}.{minor}&quot;, length, payload))
+        pos += 5 + length
+    return records
+
+def inspect_dump(path: str = &quot;dump.bin&quot;):
+    &quot;&quot;&quot;Zoek printbare strings en vlaggen (cns{...}) in een binaire capture/dump.&quot;&quot;&quot;
+    data = open(path, &quot;rb&quot;).read()
+    flags = re.findall(rb&quot;cns\{[^}]+\}&quot;, data)
+    print(&quot;Gevonden vlaggen:&quot;, [f.decode(errors=&quot;replace&quot;) for f in flags])
+    strings = re.findall(rb&quot;[ -~]{8,}&quot;, data)
+    for s in strings[:30]:
+        print(&quot; &quot;, s.decode())</code></pre></div>
+    <div class="tags-line">Tags: tls, ssl, https, handshake, prf, master secret, poodle, padding oracle, cbc, pkcs7, heartbeat, heartbleed, cve-2014-0160, rfc6520, 0x000f, record layer, wireshark, myheartonlybleedsforyou</div>
   </div>
 </article>
 
