@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNS Cheatsheet — Computer &amp; Network Security (UAntwerpen)</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-elev: #161b22;
+    --bg-card: #161b22;
+    --bg-code: #0b0f14;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-soft: rgba(88, 166, 255, 0.14);
+    --green: #3fb950;
+    --green-soft: rgba(63, 185, 80, 0.14);
+    --amber: #d29922;
+    --amber-soft: rgba(210, 153, 34, 0.14);
+    --red: #f85149;
+    --red-soft: rgba(248, 81, 73, 0.14);
+    --purple: #bc8cff;
+    --purple-soft: rgba(188, 140, 255, 0.14);
+    --cyan: #39c5cf;
+    --cyan-soft: rgba(57, 197, 207, 0.14);
+    --radius: 10px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body.light {
+    --bg: #f6f8fa;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-code: #f0f3f6;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #656d76;
+    --accent: #0969da;
+    --accent-soft: rgba(9, 105, 218, 0.10);
+    --green: #1a7f37;
+    --green-soft: rgba(26, 127, 55, 0.10);
+    --amber: #9a6700;
+    --amber-soft: rgba(154, 103, 0, 0.12);
+    --red: #cf222e;
+    --red-soft: rgba(207, 34, 46, 0.10);
+    --purple: #8250df;
+    --purple-soft: rgba(130, 80, 223, 0.10);
+    --cyan: #0e7c86;
+    --cyan-soft: rgba(14, 124, 134, 0.10);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.55;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    backdrop-filter: blur(8px);
+  }
+  .header-top {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .brand .pill-badge {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .search-wrap {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+  }
+  #searchInput {
+    width: 100%;
+    padding: 9px 95px 9px 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+  }
+  #searchInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-meta {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .kbd {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    background: var(--bg-elev);
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .cat-bar {
+    max-width: 1400px;
+    margin: 10px auto 0;
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .cat-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .cat-pill:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
+  .cat-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .layout {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 20px 60px;
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { display: none; }
+  }
+  aside {
+    position: sticky;
+    top: 118px;
+    max-height: calc(100vh - 135px);
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+  aside h3 {
+    margin: 0 0 8px;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .toc-group { margin-bottom: 10px; }
+  .toc-group-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 6px 0 3px;
+  }
+  .toc-link {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 3px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toc-link:hover {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+  .toc-link.hidden { display: none; }
+
+  /* Quick Utility Drawer */
+  #utilDrawer {
+    display: none;
+    max-width: 1400px;
+    margin: 14px auto 0;
+    padding: 16px 20px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+  }
+  #utilDrawer.open { display: block; }
+  .util-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .util-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    background: var(--bg);
+  }
+  .util-box h4 {
+    margin: 0 0 8px;
+    font-size: 0.88rem;
+    color: var(--accent);
+  }
+  .util-box textarea, .util-box input {
+    width: 100%;
+    background: var(--bg-code);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+  }
+  .util-out {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+    min-height: 44px;
+    color: var(--green);
+  }
+  .util-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+
+  /* Cards */
+  main { min-width: 0; }
+  .section-banner {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .card.hidden { display: none; }
+  .card-header {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-header:hover { background: rgba(127, 127, 127, 0.04); }
+  .card-title-wrap h2 {
+    margin: 0 0 4px;
+    font-size: 1.06rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-sub {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  .badges {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-family: var(--mono);
+  }
+  .b-sym { background: var(--cyan-soft); color: var(--cyan); }
+  .b-hash { background: var(--amber-soft); color: var(--amber); }
+  .b-asym { background: var(--purple-soft); color: var(--purple); }
+  .b-trust { background: var(--green-soft); color: var(--green); }
+  .b-net { background: var(--red-soft); color: var(--red); }
+  .b-tool { background: var(--accent-soft); color: var(--accent); }
+  .b-ex { background: rgba(127,127,127,0.16); color: var(--text); }
+
+  .card-body { padding: 14px 16px; }
+  .card.collapsed .card-body { display: none; }
+  .card-body h3 {
+    margin: 14px 0 6px;
+    font-size: 0.92rem;
+    color: var(--accent);
+  }
+  .card-body h3:first-child { margin-top: 0; }
+  .card-body p { margin: 6px 0; font-size: 0.9rem; }
+  .card-body ul, .card-body ol { margin: 6px 0 10px 20px; padding: 0; font-size: 0.9rem; }
+  .card-body li { margin-bottom: 4px; }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0;
+    font-size: 0.88rem;
+  }
+  .callout.warn {
+    border-left-color: var(--amber);
+    background: var(--amber-soft);
+  }
+  .callout.good {
+    border-left-color: var(--green);
+    background: var(--green-soft);
+  }
+  .formula {
+    font-family: var(--mono);
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 8px 0;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    color: var(--cyan);
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: var(--bg-code);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .code-block {
+    position: relative;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-code);
+  }
+  .code-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elev);
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .copy-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 0.74rem;
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .copy-btn.copied { border-color: var(--green); color: var(--green); }
+  pre {
+    margin: 0;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: var(--text);
+  }
+  pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 0.84rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg-code);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  tr:hover td { background: rgba(127,127,127,0.04); }
+  .jump-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .jump-link:hover { text-decoration: underline; }
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+  }
+  .tags-line {
+    margin-top: 10px;
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <span>🛡️ CNS Cheatsheet</span>
+      <span class="pill-badge">UAntwerpen • Parts 1–6 + Sessions 1–3</span>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="Zoek op aanval, algoritme, oefening, code of symptoom (bv. rsa, nonce, cbc, wiener, sqli, gpg, ssh)..." autocomplete="off">
+      <span class="search-meta">
+        <span id="matchCount"></span>
+        <span class="kbd">/</span>
+      </span>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="toggleUtilBtn" title="Snelle decoders & calculators">⚡ Tools</button>
+      <button class="btn" id="collapseAllBtn" title="Alles in-/uitklappen">↕️ Klap</button>
+      <button class="btn" id="themeBtn" title="Wissel licht/donker thema">🌓 Thema</button>
+    </div>
+  </div>
+  <div class="cat-bar" id="catBar">
+    <button class="cat-pill active" data-cat="all">Alles</button>
+    <button class="cat-pill" data-cat="triage">🎯 Triage</button>
+    <button class="cat-pill" data-cat="toolbox">🛠️ Toolbox &amp; Basis</button>
+    <button class="cat-pill" data-cat="symmetric">🔐 Symmetrisch (P2)</button>
+    <button class="cat-pill" data-cat="hash">🔗 Hashes, MAC &amp; Auth (P3)</button>
+    <button class="cat-pill" data-cat="asymmetric">🧮 RSA, ElGamal &amp; DSA (P4)</button>
+    <button class="cat-pill" data-cat="trust">🤝 Mutual Trust &amp; Kerberos (P5)</button>
+    <button class="cat-pill" data-cat="network">🌐 Netwerk, TLS, SSH, PGP &amp; Web (P6)</button>
+  </div>
+</header>
+
+<section id="utilDrawer">
+  <div class="util-grid">
+    <div class="util-box">
+      <h4>🔄 Hex / UTF-8 / Base64 / JWT Decoder</h4>
+      <textarea id="decIn" rows="2" placeholder="Plak hex, base64, tekst of JWT (header.payload.sig)..."></textarea>
+      <div class="util-row">
+        <button class="btn" onclick="runDec('hex2utf8')">Hex → UTF-8</button>
+        <button class="btn" onclick="runDec('utf82hex')">UTF-8 → Hex</button>
+        <button class="btn" onclick="runDec('b64dec')">Base64 → Tekst</button>
+        <button class="btn" onclick="runDec('b64enc')">Tekst → Base64url</button>
+        <button class="btn" onclick="runDec('jwt')">JWT Decode</button>
+      </div>
+      <div class="util-out" id="decOut">Resultaat...</div>
+    </div>
+
+    <div class="util-box">
+      <h4>⊕ Hex XOR Calculator</h4>
+      <input id="xorA" type="text" placeholder="Hex A (bv. ciphertext 1)">
+      <input id="xorB" type="text" placeholder="Hex B (bv. plaintext of ciphertext 2)">
+      <div class="util-row">
+        <button class="btn" onclick="runXor()">Bereken A ⊕ B</button>
+      </div>
+      <div class="util-out" id="xorOut">Resultaat (hex + ASCII)...</div>
+    </div>
+
+    <div class="util-box">
+      <h4>🔢 BigInt / RSA / Padding Oracle Hulp</h4>
+      <input id="numIn" type="text" placeholder="Decimaal of 0xHex getal (bv. n of e)">
+      <div class="util-row">
+        <button class="btn" onclick="runNumInfo()">Bitlengte &amp; Hex/Bytes</button>
+      </div>
+      <div class="util-row">
+        <input id="poC1" style="flex:1" placeholder="C1[L] hex (bv 24)">
+        <input id="poC1p" style="flex:1" placeholder="C1'[L] hex (bv 94)">
+        <input id="poPad" style="width:65px" value="01" placeholder="pad">
+        <button class="btn" onclick="runPO()">PO Byte</button>
+      </div>
+      <div class="util-out" id="numOut">Resultaat...</div>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside id="tocSidebar">
+    <h3>Snelle Navigatie</h3>
+    <div id="tocContainer"><div class="toc-group"><div class="toc-group-title">🎯 Triage</div>
+<a class="toc-link jump-link" href="#triage-matrix">🎯 Snelle Triage: Herken de Opgave → Kies de Methode</a>
+</div>
+<div class="toc-group"><div class="toc-group-title">🛠️ Toolbox &amp; Basis</div>
+<a class="toc-link jump-link" href="#toolbox-python">🛠️ Python Crypto &amp; Conversie Toolbox</a>
+<a class="toc-link jump-link" href="#toolbox-wireshark-cli">📡 Wireshark, GPG &amp; CLI Snelle Commando&#x27;s</a>
+</div>
+<div class="toc-group"><div class="toc-group-title">🔐 Symmetrisch (Part 2)</div>
+<a class="toc-link jump-link" href="#sym-theory">🔐 Part 2 Theorie: Symmetrische Ciphers, AES, DES, Salsa20 &amp; Modes</a>
+<a class="toc-link jump-link" href="#sym-mitm">⚡ Meet-in-the-Middle (Double AES / Double DES)</a>
+<a class="toc-link jump-link" href="#sym-des">🔑 DES Gedeeltelijke Sleutel &amp; Pariteitsbits</a>
+<a class="toc-link jump-link" href="#sym-stream">🔁 Stream Cipher / AES-CTR Nonce-Hergebruik</a>
+<a class="toc-link jump-link" href="#sym-lcg">🎲 Custom LCG Stream Cipher State Recovery</a>
+<a class="toc-link jump-link" href="#sym-malleability">🔀 Bit-Flipping / Malleability (Stream Ciphers &amp; CBC)</a>
+</div>
+<div class="toc-group"><div class="toc-group-title">🔗 Hashes, MAC &amp; Auth (Part 3)</div>
+<a class="toc-link jump-link" href="#hash-theory">🔗 Part 3 Theorie: Hashfuncties, SHA-2 vs SHA-3, HMAC &amp; AEAD</a>
+<a class="toc-link jump-link" href="#hash-reverse">⏪ Omkeerbare Custom Hash Terugrekenen</a>
+<a class="toc-link jump-link" href="#hash-birthday">🎂 Birthday Collision op Afgekapte Hash</a>
+<a class="toc-link jump-link" href="#hash-digest">📷 HTTP / RTSP Digest Authentication Formule</a>
+<a class="toc-link jump-link" href="#hash-json-jwt">🧾 JSON Parser-Verschillen &amp; JWT Structuur</a>
+</div>
+<div class="toc-group"><div class="toc-group-title">🧮 RSA, ElGamal &amp; DSA (Part 4)</div>
+<a class="toc-link jump-link" href="#asym-number-theory">📐 Part 4 Theorie: Getaltheorie, RSA, RSA-CRT &amp; RSA-PSS</a>
+<a class="toc-link jump-link" href="#rsa-factor">🔨 RSA Factorisatie: Kleine n, Common Factor, Fermat &amp; Pollard p-1</a>
+<a class="toc-link jump-link" href="#rsa-small-e">📡 RSA Kleine e (Directe Wortel) &amp; Håstad Broadcast (CRT)</a>
+<a class="toc-link jump-link" href="#rsa-common-mod">👯 RSA Common Modulus (Zelfde n, Verschillende e)</a>
+<a class="toc-link jump-link" href="#rsa-wiener">🏎️ RSA Wiener&#x27;s Methode (Kleine d / Enorm Grote e)</a>
+<a class="toc-link jump-link" href="#rsa-cca">🪞 RSA Multiplicatieve Homomorfie &amp; Blinding (CCA)</a>
+<a class="toc-link jump-link" href="#elgamal-dsa">🌀 ElGamal, DSA &amp; Discrete Log (BSGS)</a>
+</div>
+<div class="toc-group"><div class="toc-group-title">🤝 Mutual Trust (Part 5)</div>
+<a class="toc-link jump-link" href="#trust-directory">🤝 Part 5: Key Distribution, Diffie-Hellman &amp; Public Key Directories</a>
+<a class="toc-link jump-link" href="#trust-kdc-x509-kerberos">🏛️ KDC, X.509 Certificaten &amp; Kerberos v4 vs v5</a>
+</div>
+<div class="toc-group"><div class="toc-group-title">🌐 Netwerk &amp; Web (Part 6)</div>
+<a class="toc-link jump-link" href="#net-wifi">📶 Wi-Fi Security (802.11i / WPA2 / WPA3) &amp; 4-Way Handshake</a>
+<a class="toc-link jump-link" href="#net-ipsec">🛡️ IPsec (Transport vs Tunnel, ESP vs AH, Anti-Replay &amp; IKE)</a>
+<a class="toc-link jump-link" href="#net-tls">🔒 TLS / HTTPS, CBC Padding Oracle (POODLE) &amp; RFC 6520 Heartbeat</a>
+<a class="toc-link jump-link" href="#net-ssh">🐚 SSH Protocol, Key Derivation, Port Forwarding &amp; PCAP Decryptie</a>
+<a class="toc-link jump-link" href="#net-pgp">✉️ Email Security: PGP vs S/MIME, Detached Signatures &amp; Web of Trust</a>
+<a class="toc-link jump-link" href="#net-firewall">🧱 Firewalls, DDoS &amp; Port Knocking</a>
+<a class="toc-link jump-link" href="#net-web">🌐 Web Application Security: OWASP Top 10, SQL &amp; XSS</a>
+</div></div>
+  </aside>
+
+  <main>
+    <div class="section-banner">
+      <span>💡 <strong>Tip:</strong> Druk op <span class="kbd">/</span> of <span class="kbd">Ctrl+K</span> om meteen te zoeken. Gebruik meerdere zoekwoorden (bv. <code>rsa e=3</code> of <code>wpa2 mic</code>).</span>
+      <span id="activeFilterLabel">Alle categorieën</span>
+    </div>
+
+    <div id="cardsContainer">
+<article class="card" id="triage-matrix" data-cat="triage" data-tags="triage overzicht checklist herken aes des rsa elgamal dsa tls ssh wpa2 gpg sql jwt hmac cbc ctr">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🎯 Snelle Triage: Herken de Opgave → Kies de Methode</h2>
+      <p class="card-sub">Beslissingstabel over alle 6 delen van CNS (Sessions 1, 2 & 3 + extra theorie uit slides)</p>
+    </div>
+    <div class="badges"><span class="badge b-tool">Triage</span><span class="badge b-ex">Sessions 1–3</span></div>
+  </div>
+  <div class="card-body">
+
+<table>
+  <thead>
+    <tr><th>Wat zie je in de opgave / data?</th><th>Concept / Oplossingsmethode</th><th>Sectie</th><th>Repo voorbeeld</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Double AES/DES</strong> met 2 kleine sleutels (bv. 2×20 bit) + known plaintext</td><td><strong>Meet-in-the-Middle</strong>: <code>E_K1(P) == D_K2(C)</code></td><td><a class="jump-link" href="#sym-mitm">MitM</a></td><td><code>session1/AES2DemoVersion</code></td></tr>
+    <tr><td><strong>DES</strong> met vaste prefix/namespace (bv. 6 van 8 bytes bekend)</td><td><strong>Sleutelruimte-zoektocht</strong> op resterende bytes (let op pariteitsbits)</td><td><a class="jump-link" href="#sym-des">DES</a></td><td><code>session1/KeyStandardisation</code></td></tr>
+    <tr><td><strong>AES-CTR / Stream cipher</strong> met hergebruikte nonce + known plaintext</td><td><strong>Keystream-hergebruik</strong>: <code>K = P1 ⊕ C1</code>, <code>P2 = C2 ⊕ K</code></td><td><a class="jump-link" href="#sym-stream">Stream/CTR</a></td><td><code>session1/Noncense</code></td></tr>
+    <tr><td><strong>Custom PRNG / LCG</strong> (<code>state = (A·s + C) mod M</code>) + known plaintext</td><td><strong>LCG State Recovery</strong>: zoek missende bits + <code>prev_state</code></td><td><a class="jump-link" href="#sym-lcg">LCG</a></td><td><code>session1/Replanting</code></td></tr>
+    <tr><td><strong>Salsa20 / ChaCha20 / CTR</strong> zonder MAC + bekende structuur (JSON)</td><td><strong>Malleability / Bit-flipping</strong>: <code>C' = C ⊕ P ⊕ P'</code></td><td><a class="jump-link" href="#sym-malleability">Malleability</a></td><td><code>session1/SecureBank</code></td></tr>
+    <tr><td><strong>Custom hash</strong> opgebouwd uit omkeerbare stappen (XOR, rotatie, shift)</td><td><strong>Omgekeerde evaluatie</strong> in reverse volgorde (<code>ror</code>, reverse loop)</td><td><a class="jump-link" href="#hash-reverse">Reverse Hash</a></td><td><code>session1/BetterHash</code></td></tr>
+    <tr><td><strong>Afgekapte hash</strong> (bv. 32-bit / 8 hex chars) en 2 berichten nodig</td><td><strong>Birthday Collision</strong>: ~<code>2^(n/2)</code> pogingen in dictionary</td><td><a class="jump-link" href="#hash-birthday">Birthday</a></td><td><code>session1/SecureBank2</code></td></tr>
+    <tr><td><strong><code>H(key || msg)</code></strong> met MD5 / SHA-1 / SHA-2 (Merkle-Damgård)</td><td><strong>Length Extension</strong>: hervat interne hash-state met originele padding</td><td><a class="jump-link" href="#hash-theory">Hashes &amp; LEA</a></td><td><em>Part 3 slides</em></td></tr>
+    <tr><td><strong>RTSP / HTTP Digest Auth</strong> in pcap (MD5 challenge/response)</td><td><strong>Offline woordenlijst-verificatie</strong> op <code>MD5(HA1:nonce:HA2)</code></td><td><a class="jump-link" href="#hash-digest">Digest Auth</a></td><td><code>session1/SecurityCam</code></td></tr>
+    <tr><td><strong>JSON + HMAC</strong> op ruwe bytes maar parser kiest andere key</td><td><strong>Duplicate JSON Key</strong> parser-verschil (<code>"role":"admin","role":"user"</code>)</td><td><a class="jump-link" href="#hash-json-jwt">JSON &amp; JWT</a></td><td><code>session1/SignedSealedMisinterpreted</code></td></tr>
+    <tr><td><strong>JWT</strong> (<code>header.payload.sig</code>) met base64url</td><td><strong>JWT Inspectie</strong> (<code>alg: none</code>, claims aanpassen, base64url)</td><td><a class="jump-link" href="#hash-json-jwt">JSON &amp; JWT</a></td><td><code>session1/TokenOfTrust</code></td></tr>
+    <tr><td><strong>RSA</strong> met kleine <code>n</code> (&lt; ~100 bits)</td><td><strong>Factorisatie</strong> met <code>sympy.factorint(n)</code> of <code>totient(n)</code></td><td><a class="jump-link" href="#rsa-factor">RSA Factorisatie</a></td><td><code>session2/SiftingSand</code></td></tr>
+    <tr><td><strong>RSA</strong> met <code>p ≈ q</code> (dicht bij elkaar)</td><td><strong>Fermat Factorisatie</strong> (<code>a = isqrt(n)+1</code>, check kwadraat <code>a²-n</code>)</td><td><a class="jump-link" href="#rsa-factor">RSA Factorisatie</a></td><td><code>session3/HTTPS</code></td></tr>
+    <tr><td><strong>RSA</strong> met <code>p-1</code> smooth of meerdere gedeelde <code>n_i</code></td><td><strong>Pollard p-1</strong> / <strong>Common Factor</strong> (<code>math.gcd(n1, n2)</code>)</td><td><a class="jump-link" href="#rsa-factor">RSA Factorisatie</a></td><td><em>Part 4 slides</em></td></tr>
+    <tr><td><strong>RSA</strong> met <code>e = 3</code> en kleine <code>M</code> (of 3 verschillende <code>n_i</code>)</td><td><strong>Directe e-de wortel</strong> of <strong>Håstad Broadcast (CRT)</strong></td><td><a class="jump-link" href="#rsa-small-e">Small e &amp; CRT</a></td><td><code>TheGroupChat</code> / <code>TheBetterGroupChat</code></td></tr>
+    <tr><td><strong>RSA</strong> zelfde <code>n</code>, 2 verschillende <code>e1, e2</code>, zelfde <code>M</code></td><td><strong>Common Modulus</strong> (Extended GCD: <code>a·e1 + b·e2 = 1</code>)</td><td><a class="jump-link" href="#rsa-common-mod">Common Mod</a></td><td><code>session2/FreeKeys</code></td></tr>
+    <tr><td><strong>RSA</strong> met enorm grote <code>e</code> (<code>e ≈ n</code>, dus kleine <code>d</code>)</td><td><strong>Wiener's Methode</strong> (kettingbreuk-convergenten van <code>e/n</code>)</td><td><a class="jump-link" href="#rsa-wiener">Wiener</a></td><td><code>session2/SportsCarDesire</code></td></tr>
+    <tr><td><strong>RSA</strong> decryptie-/sign-oracle weigert target <code>C</code></td><td><strong>Blinding / Multiplicatieve homomorfie</strong> (<code>C' = C·r^e mod n</code>)</td><td><a class="jump-link" href="#rsa-cca">RSA CCA</a></td><td><em>Part 4 slides</em></td></tr>
+    <tr><td><strong>ElGamal</strong> met zelfde <code>c1</code> of kleine verschuiving <code>k2 = k1 + Δ</code></td><td><strong>ElGamal Nonce Reuse / Related Nonce</strong></td><td><a class="jump-link" href="#elgamal-dsa">ElGamal &amp; DSA</a></td><td><code>AsymmetricNonsense</code> / <code>FreshEveryTime</code></td></tr>
+    <tr><td><strong>DSA</strong> met 2 signatures met zelfde <code>r</code> (of <code>k2 = k1 + Δ</code>)</td><td><strong>DSA Nonce Recovery</strong> → herstel <code>k</code> en private key <code>x</code></td><td><a class="jump-link" href="#elgamal-dsa">ElGamal &amp; DSA</a></td><td><code>session2/DoubleEntry</code></td></tr>
+    <tr><td><strong>Public Key Directory</strong> / ongeauthenticeerde DH</td><td><strong>Key Registratie / MitM</strong> (eigen sleutelpaar registreren)</td><td><a class="jump-link" href="#trust-directory">Mutual Trust</a></td><td><code>session2/PhoneBook</code></td></tr>
+    <tr><td><strong>CBC decryptie-oracle</strong> die geldige/ongeldige PKCS#7 padding meldt</td><td><strong>CBC Padding Oracle</strong> (<code>I2[L] = C1'[L] ⊕ pad</code>)</td><td><a class="jump-link" href="#net-tls">TLS &amp; POODLE</a></td><td><em>Part 6 slides</em></td></tr>
+    <tr><td><strong>TLS PCAP</strong> met RSA key exchange + zwakke RSA key</td><td><strong>Factoriseer N → PEM → Wireshark TLS keylist</strong></td><td><a class="jump-link" href="#net-tls">TLS &amp; HTTPS</a></td><td><code>session3/HTTPS</code></td></tr>
+    <tr><td><strong>SSH PCAP</strong> met kleine DH exponent (bv. 32-bit)</td><td><strong>Baby-Step Giant-Step (BSGS)</strong> + SSH key derivation + AES-CTR</td><td><a class="jump-link" href="#net-ssh">SSH</a></td><td><code>session3/SSH</code></td></tr>
+    <tr><td><strong>WPA2-PSK PCAP</strong> (4-way handshake) + woordenlijst</td><td><strong>PBKDF2 + PRF-512 + EAPOL MIC check</strong> → Wireshark decrypt</td><td><a class="jump-link" href="#net-wifi">Wi-Fi / WPA2</a></td><td><code>session3/Handshake</code></td></tr>
+    <tr><td><strong>OpenPGP</strong> (<code>.asc</code>, <code>.sig</code>, keyring, vaults)</td><td><strong>GPG Detached Verify &amp; Web of Trust keten</strong></td><td><a class="jump-link" href="#net-pgp">PGP &amp; S/MIME</a></td><td><code>TamperedAttachment</code> / <code>WebOfTrust</code></td></tr>
+    <tr><td><strong>Firewall / <code>knockd.conf</code></strong> met poortsequentie &amp; timeouts</td><td><strong>Port Knocking</strong> in juiste volgorde binnen <code>seq_timeout</code></td><td><a class="jump-link" href="#net-firewall">Firewalls</a></td><td><code>session3/Doorman</code></td></tr>
+    <tr><td><strong>Web search/login</strong> met directe SQL query zonder parameters</td><td><strong>SQL Query Inspectie (UNION / sqlite_master)</strong></td><td><a class="jump-link" href="#net-web">Web &amp; SQL</a></td><td><code>session3/Catalogue</code></td></tr>
+  </tbody>
+</table>
+
+    <div class="tags-line">Tags: triage, overzicht, checklist, herken, aes, des, rsa, elgamal, dsa, tls, ssh, wpa2, gpg, sql, jwt, hmac, cbc, ctr</div>
+  </div>
+</article>
+
+<article class="card" id="toolbox-python" data-cat="toolbox" data-tags="python imports bytes_to_long long_to_bytes egcd crt xor unpad requests socket flake">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🛠️ Python Crypto & Conversie Toolbox</h2>
+      <p class="card-sub">Alle basisimports uit flake.nix (pycryptodome, cryptography, sympy, requests, scapy) + conversies</p>
+    </div>
+    <div class="badges"><span class="badge b-tool">Python 3</span><span class="badge b-ex">Basis</span></div>
+  </div>
+  <div class="card-body">
+
+<div class="callout good">
+  <strong>Beschikbaar in je Nix devshell (<code>flake.nix</code>):</strong> <code>pycryptodome</code>, <code>cryptography</code>, <code>sympy</code>, <code>requests</code>, <code>scapy</code>, <code>opencv-python</code>, <code>rtsp</code>, <code>ffmpeg</code>.
+</div>
+<div class="code-block"><div class="code-bar"><span>Python standaard imports &amp; conversie helpers</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import math, json, hashlib, hmac, base64, struct, socket, requests
+from Crypto.Cipher import AES, DES, Salsa20
+from Crypto.PublicKey import RSA
+from Crypto.Util import Counter
+from Crypto.Util.Padding import pad, unpad
+from Crypto.Util.number import long_to_bytes, bytes_to_long, inverse, GCD
+from sympy import factorint, totient, discrete_log, integer_nthroot, isprime
+from sympy.ntheory.modular import crt
+
+# Bytes &lt;-&gt; Integer &lt;-&gt; Hex
+m_int   = bytes_to_long(b&quot;hello&quot;)
+m_bytes = long_to_bytes(m_int)
+block   = m_int.to_bytes(8, byteorder=&quot;big&quot;)   # vaste blokgrootte
+raw     = bytes.fromhex(&quot;636e737b7d&quot;)
+
+# XOR van twee byte-strings
+def xor_bytes(a: bytes, b: bytes) -&gt; bytes:
+    return bytes(x ^ y for x, y in zip(a, b))
+
+# Modulaire rekenkunde (Python 3.8+)
+c     = pow(m, e, n)               # m^e mod n
+inv_a = pow(a, -1, n)              # a^(-1) mod n (ook negatieve exponenten werken!)
+r, ok = integer_nthroot(C, e)      # exacte e-de wortel
+root  = math.isqrt(n)              # exacte floor(sqrt(n))
+
+# Extended Euclidean Algorithm: vindt (g, x, y) zodat a*x + b*y = g
+def egcd(a: int, b: int):
+    if a == 0:
+        return b, 0, 1
+    g, x1, y1 = egcd(b % a, a)
+    return g, y1 - (b // a) * x1, x1
+
+# Snelle inspectie van challenge-parameters
+def inspect_int(name, val):
+    print(f&quot;{name}: {val.bit_length()} bits, {len(str(val))} digits, hex_len={len(hex(val))-2}&quot;)</code></pre></div><div class="code-block"><div class="code-bar"><span>Snelle TCP / Netcat client in Python (vervanger voor nc)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import socket
+
+def nc_interact(host: str, port: int, to_send: bytes = b&quot;&quot;):
+    with socket.create_connection((host, port), timeout=5) as s:
+        banner = s.recv(4096)
+        print(&quot;RECV:&quot;, banner.decode(errors=&quot;replace&quot;))
+        if to_send:
+            s.sendall(to_send)
+            resp = s.recv(4096)
+            print(&quot;RESP:&quot;, resp.decode(errors=&quot;replace&quot;))</code></pre></div>
+    <div class="tags-line">Tags: python, imports, bytes_to_long, long_to_bytes, egcd, crt, xor, unpad, requests, socket, flake</div>
+  </div>
+</article>
+
+<article class="card" id="toolbox-wireshark-cli" data-cat="toolbox" data-tags="wireshark pcap tls wpa2 rtsp gpg cia passive active x800 curl tshark">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>📡 Wireshark, GPG & CLI Snelle Commando's</h2>
+      <p class="card-sub">Decryptie in Wireshark (TLS, WPA2, RTSP) + geïsoleerde GPG-verificatie + Part 1 basisconcepten</p>
+    </div>
+    <div class="badges"><span class="badge b-tool">Wireshark</span><span class="badge b-tool">GPG</span><span class="badge b-ex">Part 1</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>Wireshark snelle instellingen</h3>
+<ul>
+  <li><strong>TLS decrypten met RSA private key (<code>HTTPS</code>):</strong> <code>Edit → Preferences → Protocols → TLS → RSA keys list → Edit</code> → voeg <code>private.pem</code> toe (IP/Port op <code>0.0.0.0</code> / <code>0</code> of specifiek, protocol <code>http</code>). Filter daarna op <code>http</code> of <code>Follow TLS Stream</code>.</li>
+  <li><strong>WPA2 decrypten met passphrase (<code>Handshake</code>):</strong> <code>Edit → Preferences → Protocols → IEEE 802.11 → Decryption keys → Edit</code> → type <code>wpa-pwd</code>, waarde <code>passphrase:SSID</code> (bv. <code>wachtwoord:cns-lab</code>). Vink <em>Enable decryption</em> aan. Filter op <code>http</code> of <code>eapol</code>.</li>
+  <li><strong>Niet-standaard poort decoderen (<code>SecurityCam</code>):</strong> Rechtermuisklik pakket → <code>Decode As...</code> → kies protocol (bv. <code>RTSP</code> op TCP poort 50002).</li>
+  <li><strong>Handige display filters:</strong> <code>http</code>, <code>tls.handshake</code>, <code>eapol</code>, <code>ssh</code>, <code>tcp.stream eq 0</code>, <code>frame contains "cns{"</code>.</li>
+</ul>
+
+<div class="code-block"><div class="code-bar"><span>CLI one-liners (tshark, openssl, gpg geïsoleerd)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code># Geïsoleerde GPG-sessie (houdt eigen keyring proper)
+export GNUPGHOME=$(mktemp -d)
+gpg --batch --import pubkey.asc
+gpg --batch --status-fd 1 --verify file.sig file.txt
+gpg --list-sigs --with-colons
+gpg --check-sigs
+gpg --list-packets message.asc
+gpg --decrypt message.asc
+
+# RSA modulus &amp; exponent uit X.509 certificaat of PEM halen
+openssl x509 -in cert.pem -noout -modulus -text
+openssl rsa -pubin -in pub.pem -text -noout
+
+# Snelle pcap-inspectie via tshark
+tshark -r capture.pcap -Y &quot;http&quot; -V
+tshark -r capture.pcap -z follow,tcp,ascii,0</code></pre></div>
+<h3>Part 1 Theorie — CIA Triad &amp; X.800 Security Architecture</h3>
+<ul>
+  <li><strong>CIA Triad:</strong> <em>Confidentiality</em> (bescherming tegen ongeoorloofde toegang/disclosure), <em>Integrity</em> (bescherming tegen wijziging/vernietiging), <em>Availability</em> (tijdige &amp; betrouwbare toegang).</li>
+  <li><strong>Passive attacks</strong> (afluisteren, moeilijk te detecteren → <em>preventie</em> via encryptie): Release of message contents, Traffic analysis.</li>
+  <li><strong>Active attacks</strong> (wijzigen/creëren van data, moeilijk volledig te voorkomen → <em>detectie &amp; herstel</em>): Masquerade, Replay, Modification of messages, Denial of Service (DoS).</li>
+  <li><strong>X.800 Security Services:</strong> Authentication, Access Control, Data Confidentiality, Data Integrity, Non-repudiation, Availability.</li>
+</ul>
+
+    <div class="tags-line">Tags: wireshark, pcap, tls, wpa2, rtsp, gpg, cia, passive, active, x800, curl, tshark</div>
+  </div>
+</article>
+
+<article class="card" id="sym-theory" data-cat="symmetric" data-tags="symmetric caesar vigenere otp rc4 salsa20 chacha20 des 3des aes ecb cbc cfb ofb ctr xts gf28 finite fields">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🔐 Part 2 Theorie: Symmetrische Ciphers, AES, DES, Salsa20 & Modes</h2>
+      <p class="card-sub">Kernoverzicht uit Part 2 slides + Finite Fields GF(2^8)</p>
+    </div>
+    <div class="badges"><span class="badge b-sym">Part 2</span><span class="badge b-ex">Theorie</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. Klassieke ciphers &amp; Stream Ciphers</h3>
+<ul>
+  <li><strong>Caesar / Monoalphabetic / Vigenère:</strong> kwetsbaar voor frequentieanalyse (Vigenère: bepaal sleutellengte eerst via herhalende n-grams / Kasiski, dan frequentieanalyse per positie).</li>
+  <li><strong>One-Time Pad (OTP):</strong> <code>C = P ⊕ K</code>. Enige cipher met <em>perfect secrecy</em>, mits sleutel écht random, minstens zo lang als het bericht, en <strong>nooit hergebruikt</strong>.</li>
+  <li><strong>RC4:</strong> 256-byte interne state <code>S</code> (KSA + PRGA), géén nonce → onveilig door key-reuse &amp; statistische biases (verboden in TLS sinds RFC 7465).</li>
+  <li><strong>Salsa20 &amp; ChaCha20 (ARX: Add-Rotate-XOR):</strong> 20 rondes op 4×4 matrix van 32-bit words (64-byte blok). Salsa20: 64-bit nonce + 64-bit counter; ChaCha20: 96-bit nonce + 32-bit counter. Twee klassieke valkuilen van alle stream ciphers: (1) <strong>nooit nonce/key hergebruiken</strong>, (2) <strong>malleability</strong> (geen integriteit zonder MAC).</li>
+</ul>
+
+<h3>2. Block Ciphers: DES vs AES &amp; GF(2⁸)</h3>
+<ul>
+  <li><strong>DES:</strong> 64-bit block, 64-bit sleutel waarvan <strong>56 effectieve bits</strong> + 8 pariteitsbits (LSB van elke byte genegeerd!). 16 Feistel-rondes. <strong>3DES:</strong> E-D-E met 2 (112-bit) of 3 (168-bit) sleutels.</li>
+  <li><strong>AES (Rijndael):</strong> 128-bit block (4×4 byte State matrix). Sleutelgroottes: 128-bit (10 rondes, 44 words), 192-bit (12 rondes, 52 words), 256-bit (14 rondes, 60 words).</li>
+  <li><strong>AES 4 rondestappen:</strong> (1) <code>SubBytes</code> (S-box substitutie), (2) <code>ShiftRows</code> (rij 0..3 cyclisch naar links over 0..3 bytes), (3) <code>MixColumns</code> (matrixvermenigvuldiging in GF(2⁸) — <em>niet in laatste ronde!</em>), (4) <code>AddRoundKey</code> (XOR met round key).</li>
+  <li><strong>Finite Field GF(2⁸):</strong> optellen = XOR (<code>a ^ b</code>); vermenigvuldigen modulo onreduceerbaar polynoom <code>m(x) = x⁸ + x⁴ + x³ + x + 1</code> (<code>0x11B</code>).</li>
+</ul>
+
+<h3>3. Vergelijking Block Cipher Modes</h3>
+<table>
+  <thead>
+    <tr><th>Mode</th><th>Encryptie / Decryptie</th><th>Padding?</th><th>Parallel?</th><th>Aandachtspunten</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>ECB</strong></td><td><code>Ci = E_K(Pi)</code></td><td>Ja</td><td>Enc &amp; Dec</td><td>Identieke P-blokken geven identieke C-blokken (patronen zichtbaar, cut-and-paste).</td></tr>
+    <tr><td><strong>CBC</strong></td><td><code>Ci = E_K(Pi ⊕ Ci-1)</code><br><code>Pi = D_K(Ci) ⊕ Ci-1</code></td><td>Ja</td><td>Alleen Dec</td><td>Zonder MAC kwetsbaar voor CBC bit-flipping en Padding Oracle (POODLE).</td></tr>
+    <tr><td><strong>CFB</strong></td><td>Stream-mode op <code>s</code>-bit segmenten; <code>Dec</code> gebruikt ook <code>E_K</code></td><td>Nee</td><td>Alleen Dec</td><td>Fout in 1 blok propageert naar volgende segmenten tot schuifregister leeg is.</td></tr>
+    <tr><td><strong>OFB</strong></td><td>Keystream <code>Oi = E_K(Oi-1)</code>; <code>Ci = Pi ⊕ Oi</code></td><td>Nee</td><td>Nee</td><td>Geen error propagation, maar zelfde malleability &amp; nonce-eis als stream cipher.</td></tr>
+    <tr><td><strong>CTR</strong></td><td><code>Ci = Pi ⊕ E_K(Nonce || ctr+i)</code></td><td>Nee</td><td>Enc &amp; Dec</td><td>Snel, random access, gebruikt enkel <code>E_K</code>. Nonce-hergebruik is fataal!</td></tr>
+    <tr><td><strong>XTS-AES</strong></td><td>Tweakable block cipher voor schijfsectoren (twee sleutels K1, K2 + sector tweak <code>j</code>)</td><td>Nee (CTS)</td><td>Enc &amp; Dec</td><td>Ciphertext stealing voor laatste niet-volledige blok; zelfde data op andere sector geeft andere ciphertext.</td></tr>
+  </tbody>
+</table>
+<div class="code-block"><div class="code-bar"><span>GF(2^8) rekenhulp voor AES (optellen, vermenigvuldigen, inverse)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>MOD_POLY = 0x11B  # x^8 + x^4 + x^3 + x + 1
+
+def gf_add(a: int, b: int) -&gt; int:
+    return a ^ b
+
+def gf_mul(a: int, b: int) -&gt; int:
+    res = 0
+    for _ in range(8):
+        if b &amp; 1:
+            res ^= a
+        hi = a &amp; 0x80
+        a = (a &lt;&lt; 1) &amp; 0xFF
+        if hi:
+            a ^= 0x1B
+        b &gt;&gt;= 1
+    return res
+
+def gf_inv(a: int) -&gt; int:
+    # In GF(2^8) geldt a^(254) = a^(-1) (Fermat / Lagrange)
+    res, base, exp = 1, a, 254
+    while exp:
+        if exp &amp; 1:
+            res = gf_mul(res, base)
+        base = gf_mul(base, base)
+        exp &gt;&gt;= 1
+    return res
+
+print(hex(gf_mul(0x57, 0x83)), hex(gf_inv(0x22)))</code></pre></div>
+    <div class="tags-line">Tags: symmetric, caesar, vigenere, otp, rc4, salsa20, chacha20, des, 3des, aes, ecb, cbc, cfb, ofb, ctr, xts, gf28, finite fields</div>
+  </div>
+</article>
+
+<article class="card" id="sym-mitm" data-cat="symmetric" data-tags="mitm meet in the middle double aes double des ecb bmp known plaintext">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>⚡ Meet-in-the-Middle (Double AES / Double DES)</h2>
+      <p class="card-sub">Reduceert 2^(2k) sleutelruimte naar 2×2^k operaties + hash-tabel (session1/AES2DemoVersion)</p>
+    </div>
+    <div class="badges"><span class="badge b-sym">Part 2</span><span class="badge b-ex">AES2DemoVersion</span></div>
+  </div>
+  <div class="card-body">
+
+<div class="formula">C = E_K2(E_K1(P))  ⟺  E_K1(P) = D_K2(C)</div>
+<p><strong>Wanneer gebruiken?</strong> Dubbele encryptie met twee kleine sleutels (bv. 2×20 bit) en minstens 1 bekend <code>(P, C)</code>-blok (bv. BMP-header/bitmaskers op bytes 54:70, of vaste JSON/PNG/PDF-prefix).</p>
+<div class="code-block"><div class="code-bar"><span>Meet-in-the-Middle op Double AES-ECB (AES2DemoVersion)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>from Crypto.Cipher import AES
+
+# 1 bekend (P, C) blok (16 bytes voor AES, 8 bytes voor DES)
+P = b&quot;\x00\x00\xff\x00\x00\xff\x00\x00\xff\x00\x00\x00\x00\x00\x00\xff&quot;
+C = enc_data[54:70]
+
+def make_key(k_int: int) -&gt; bytes:
+    return k_int.to_bytes(3, &quot;big&quot;) + b&quot;\x00&quot; * 13  # pas aan naar sleutelformaat!
+
+# Fase 1: tabel van alle mogelijke tussenresultaten E_K1(P)
+table = {}
+for k1 in range(2**20):
+    mid = AES.new(make_key(k1), AES.MODE_ECB).encrypt(P)
+    table[mid] = k1
+
+# Fase 2: decrypteer C met elke K2 en zoek match
+for k2 in range(2**20):
+    mid = AES.new(make_key(k2), AES.MODE_ECB).decrypt(C)
+    if mid in table:
+        k1 = table[mid]
+        print(f&quot;[+] Gevonden! k1={k1}, k2={k2}&quot;)
+        aes1 = AES.new(make_key(k1), AES.MODE_ECB)
+        aes2 = AES.new(make_key(k2), AES.MODE_ECB)
+        # Let op decryptie-volgorde: eerst K2, dan K1!
+        plain = aes1.decrypt(aes2.decrypt(target_cipher))
+        print(plain)
+        break</code></pre></div>
+    <div class="tags-line">Tags: mitm, meet in the middle, double aes, double des, ecb, bmp, known plaintext</div>
+  </div>
+</article>
+
+<article class="card" id="sym-des" data-cat="symmetric" data-tags="des parity pariteit namespace brute force ecb pkcs7">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🔑 DES Gedeeltelijke Sleutel & Pariteitsbits</h2>
+      <p class="card-sub">Brute-force op resterende bytes van 8-byte DES key (session1/KeyStandardisation)</p>
+    </div>
+    <div class="badges"><span class="badge b-sym">Part 2</span><span class="badge b-ex">KeyStandardisation</span></div>
+  </div>
+  <div class="card-body">
+
+<p><strong>Kernfeit DES:</strong> een DES-sleutel is 8 bytes (64 bits), maar de laagste bit (LSB) van elke byte is een pariteitsbit en wordt genegeerd (56 effectieve bits). Daarom geven bv. <code>IOTDEV24</code> en <code>IOTDEV25</code> identieke decrypties.</p>
+<div class="code-block"><div class="code-bar"><span>DES 2-byte suffix zoektocht (KeyStandardisation)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>from Crypto.Cipher import DES
+from Crypto.Util.Padding import unpad
+
+prefix = b&quot;IOTDEV&quot;  # 6 bekende bytes -&gt; 2 onbekende bytes over
+ciphertext = bytes.fromhex(&quot;74eb40cf03b84d0bc4cd2c6e0fe97fb4e70546d3e09c530d35b344e530351bac&quot;)
+first_block = ciphertext[:8]
+
+for b1 in range(256):
+    for b2 in range(256):
+        key = prefix + bytes([b1, b2])
+        cipher = DES.new(key, DES.MODE_ECB)
+        if cipher.decrypt(first_block).startswith(b&quot;cns{&quot;):
+            pt = cipher.decrypt(ciphertext)
+            try:
+                print(key, unpad(pt, DES.block_size).decode())
+            except ValueError:
+                print(key, pt)</code></pre></div>
+    <div class="tags-line">Tags: des, parity, pariteit, namespace, brute force, ecb, pkcs7</div>
+  </div>
+</article>
+
+<article class="card" id="sym-stream" data-cat="symmetric" data-tags="ctr nonce reuse otp two time pad xor keystream salsa20">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🔁 Stream Cipher / AES-CTR Nonce-Hergebruik</h2>
+      <p class="card-sub">Keystream herleiden uit known plaintext (session1/Noncense)</p>
+    </div>
+    <div class="badges"><span class="badge b-sym">Part 2</span><span class="badge b-ex">Noncense</span></div>
+  </div>
+  <div class="card-body">
+
+<div class="formula">C1 = P1 ⊕ KS,  C2 = P2 ⊕ KS  ⇒  KS = C1 ⊕ P1,  P2 = C2 ⊕ KS  (en C1 ⊕ C2 = P1 ⊕ P2)</div>
+<p>Geldt voor <strong>alle</strong> stream ciphers en counter/feedback modes (OTP, RC4, Salsa20, ChaCha20, AES-CTR, AES-OFB) wanneer dezelfde <code>(key, nonce)</code> tweemaal gebruikt wordt.</p>
+<div class="code-block"><div class="code-bar"><span>AES-CTR / Stream Cipher Nonce Reuse herstel (Noncense)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>known_plain = b&quot;According to all known laws of aviation, there is no way a bee should be able to fly.&quot;
+known_cipher = bytes.fromhex(open(&quot;ciphertext_known.hex&quot;).read().strip())
+flag_cipher  = bytes.fromhex(open(&quot;ciphertext_flag.hex&quot;).read().strip())
+
+keystream = bytes(p ^ c for p, c in zip(known_plain, known_cipher))
+flag_plain = bytes(c ^ k for c, k in zip(flag_cipher, keystream))
+print(flag_plain.decode(errors=&quot;replace&quot;))</code></pre></div>
+    <div class="tags-line">Tags: ctr, nonce, reuse, otp, two time pad, xor, keystream, salsa20</div>
+  </div>
+</article>
+
+<article class="card" id="sym-lcg" data-cat="symmetric" data-tags="lcg prng seed state stream cipher known plaintext replanting">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🎲 Custom LCG Stream Cipher State Recovery</h2>
+      <p class="card-sub">Herstel volledige 31-bit LCG state & initiële seed uit gedeeltelijke keystream (session1/Replanting)</p>
+    </div>
+    <div class="badges"><span class="badge b-sym">Part 2</span><span class="badge b-ex">Replanting</span></div>
+  </div>
+  <div class="card-body">
+
+<div class="formula">state_{i+1} = (A · state_i + C) mod M   |   prev_state(s) = ((s - C) · A⁻¹) mod M</div>
+<p>Wanneer een LCG enkel een subset van bits uitvoert (bv. <code>(state &gt;&gt; 16) &amp; 0xff</code>), ken je uit de eerste keystream-byte al 8 bits van <code>state_1</code>. De resterende 23 bits (7 hoog + 16 laag) zijn klein genoeg (2²³ ≈ 8M) om te doorzoeken en te verifiëren tegen de volgende keystream-bytes.</p>
+<div class="code-block"><div class="code-bar"><span>LCG state &amp; seed recovery (Replanting)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>A, C, M = 1103515245, 12345, 2**31
+A_inv = pow(A, -1, M)
+
+def next_state(s): return (A * s + C) % M
+def prev_state(s): return ((s - C) * A_inv) % M
+
+def recover_seeds(keystream: bytes):
+    k0 = keystream[0]
+    seeds = []
+    # state_1 = (high_7b &lt;&lt; 24) | (k0 &lt;&lt; 16) | low_16b
+    for high in range(1 &lt;&lt; 7):
+        for low in range(1 &lt;&lt; 16):
+            st = (high &lt;&lt; 24) | (k0 &lt;&lt; 16) | low
+            cur = st
+            for exp in keystream[1:]:
+                cur = next_state(cur)
+                if ((cur &gt;&gt; 16) &amp; 0xFF) != exp:
+                    break
+            else:
+                seeds.append(prev_state(st))
+    return seeds
+
+# keystream = xor(known_plain, known_cipher)
+# seeds = recover_seeds(keystream)</code></pre></div>
+    <div class="tags-line">Tags: lcg, prng, seed, state, stream cipher, known plaintext, replanting</div>
+  </div>
+</article>
+
+<article class="card" id="sym-malleability" data-cat="symmetric" data-tags="malleability bit flipping salsa20 ctr cbc json integrity">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🔀 Bit-Flipping / Malleability (Stream Ciphers & CBC)</h2>
+      <p class="card-sub">Ciphertext gericht aanpassen zonder de sleutel te kennen (session1/SecureBank)</p>
+    </div>
+    <div class="badges"><span class="badge b-sym">Part 2</span><span class="badge b-ex">SecureBank</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. Stream cipher / CTR / OFB bit-flipping (<code>SecureBank</code>)</h3>
+<div class="formula">C' = C ⊕ P_oud ⊕ P_nieuw   ⇒   D(C') = (C ⊕ P_oud ⊕ P_nieuw) ⊕ KS = P_nieuw</div>
+<p><strong>Let op:</strong> als de ciphertext begint met een nonce (bv. 8 bytes bij Salsa20), laat die nonce-bytes ongemoeid en pas de XOR alleen toe op de ciphertext-payload erna!</p>
+
+<h3>2. CBC mode bit-flipping (zonder MAC)</h3>
+<div class="formula">C'_{i-1} = C_{i-1} ⊕ P_i ⊕ P'_i   ⇒   P'_i = D_K(C_i) ⊕ C'_{i-1}</div>
+<p>Door blok <code>C_{i-1}</code> (of de <code>IV</code> voor blok 0) te XOR'en met <code>P_i ⊕ P'_i</code> wijzigt blok <code>P_i</code> exact naar <code>P'_i</code> (let op: blok <code>P_{i-1}</code> raakt wel vervormd).</p>
+<div class="code-block"><div class="code-bar"><span>Salsa20 / CTR malleability aanpassing (SecureBank)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>raw = bytearray.fromhex(&quot;30e9163847c8faf2...&quot;)
+nonce, ct = raw[:8], raw[8:]
+
+old_pt = b&#x27;{&quot;from&quot;:&quot;alice&quot;,&quot;to&quot;:&quot;bob&quot;,&quot;amount&quot;: &quot;000010&quot;}&#x27;
+new_pt = b&#x27;{&quot;from&quot;:&quot;alice&quot;,&quot;to&quot;:&quot;bob&quot;,&quot;amount&quot;: &quot;001000&quot;}&#x27;
+assert len(old_pt) == len(new_pt) == len(ct)
+
+modified_ct = bytes(c ^ o ^ n for c, o, n in zip(ct, old_pt, new_pt))
+forged_packet = nonce + modified_ct
+print(forged_packet.hex())</code></pre></div>
+    <div class="tags-line">Tags: malleability, bit flipping, salsa20, ctr, cbc, json, integrity</div>
+  </div>
+</article>
+
+<article class="card" id="hash-theory" data-cat="hash" data-tags="hash sha256 sha512 sha3 keccak sponge merkle damgard length extension hmac cmac gcm ccm aead birthday salt">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🔗 Part 3 Theorie: Hashfuncties, SHA-2 vs SHA-3, HMAC & AEAD</h2>
+      <p class="card-sub">Beveiligingseisen, Merkle-Damgård vs Sponge, Length Extension, HMAC, CMAC, CCM & GCM</p>
+    </div>
+    <div class="badges"><span class="badge b-hash">Part 3</span><span class="badge b-ex">Theorie</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. Beveiligingseisen &amp; complexiteit (output-lengte <code>n</code> bits)</h3>
+<ul>
+  <li><strong>Preimage resistance (one-way):</strong> gegeven <code>h</code>, moeilijk <code>x</code> vinden met <code>H(x) = h</code> → brute force kost <code>2^n</code>.</li>
+  <li><strong>Second preimage resistance:</strong> gegeven <code>x</code>, moeilijk <code>y ≠ x</code> vinden met <code>H(y) = H(x)</code> → kost <code>2^n</code>.</li>
+  <li><strong>Collision resistance:</strong> moeilijk enig paar <code>x ≠ y</code> vinden met <code>H(x) = H(y)</code> → door de <strong>Birthday Paradox</strong> slechts <code>2^(n/2)</code>!</li>
+</ul>
+
+<h3>2. SHA-1 / SHA-2 (Merkle-Damgård) vs SHA-3 (Keccak Sponge)</h3>
+<ul>
+  <li><strong>SHA-2 (SHA-256 / SHA-512):</strong> gebruikt Merkle-Damgård-constructie met vaste blokgrootte (512 of 1024 bits), <code>100...0 || length</code> padding en 64/80 rondes.</li>
+  <li><strong>Length Extension (concept uit Part 3 slides):</strong> als een Merkle-Damgård hash (MD5, SHA-1, SHA-2) onveilig gebruikt wordt als <code>H(key || msg)</code>, dan is de uitvoer exact de interne state na <code>key || msg || pad</code>. Met kennis van <code>len(key)</code> en de hash kan men extra data <code>M'</code> toevoegen en <code>H(key || msg || pad || M')</code> berekenen zonder <code>key</code> te kennen. <strong>Oplossing:</strong> gebruik <strong>HMAC</strong> of <strong>SHA-3</strong> (sponge met capaciteit <code>c = 2n</code>, rate <code>r = 1600 - c</code>).</li>
+</ul>
+
+<h3>3. Message Authentication: HMAC, CMAC &amp; Authenticated Encryption</h3>
+<div class="formula">HMAC(K, M) = H( (K⁺ ⊕ opad) || H( (K⁺ ⊕ ipad) || M ) )   |   ipad = 0x36..., opad = 0x5C...</div>
+<ul>
+  <li><strong>CMAC:</strong> block-cipher MAC (AES/3DES) met twee afgeleide subkeys <code>K1</code> (volledig laatste blok) en <code>K2</code> (gepadd laatste blok) om lengte-extensie op CBC-MAC (DAA) te voorkomen.</li>
+  <li><strong>4 AEAD-patronen:</strong>
+    <ul>
+      <li><code>H → E</code> (Hash-then-Encrypt, WEP): <em>fundamentele gebreken</em>.</li>
+      <li><code>A → E</code> (MAC-then-Encrypt, TLS 1.2): <code>E(K1, M || MAC(K2, M))</code>.</li>
+      <li><code>E → A</code> (Encrypt-then-MAC, IPsec &amp; GCM): <code>C = E(K1, M), T = MAC(K2, C)</code> — sterkst!</li>
+      <li><code>E + A</code> (Encrypt-and-MAC, SSH &amp; CCM): <code>C = E(K1, M), T = MAC(K2, M)</code>.</li>
+    </ul>
+  </li>
+  <li><strong>AES-GCM:</strong> combineert <code>GCTR</code> (CTR mode met 32-bit increment) en <code>GHASH</code> (vermenigvuldiging met <code>H = E_K(0^128)</code> in <code>GF(2^128)</code>); volledig parallelliseerbaar.</li>
+  <li><strong>Salted passwords:</strong> unieke random <em>salt</em> per gebruiker voorkomt zichtbare dubbele wachtwoorden én maakt vooraf berekende <em>rainbow tables</em> onbruikbaar.</li>
+</ul>
+
+    <div class="tags-line">Tags: hash, sha256, sha512, sha3, keccak, sponge, merkle damgard, length extension, hmac, cmac, gcm, ccm, aead, birthday, salt</div>
+  </div>
+</article>
+
+<article class="card" id="hash-reverse" data-cat="hash" data-tags="betterhash reverse rol ror xor invert custom hash">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>⏪ Omkeerbare Custom Hash Terugrekenen</h2>
+      <p class="card-sub">Patroon voor custom bijectieve hashfuncties met XOR, bit-rotaties en shifts (session1/BetterHash)</p>
+    </div>
+    <div class="badges"><span class="badge b-hash">Part 3</span><span class="badge b-ex">BetterHash</span></div>
+  </div>
+  <div class="card-body">
+
+<p><strong>Principe:</strong> wanneer een custom functie enkel bijectieve operaties uitvoert (XOR met constante, bitrotatie <code>rol</code>, prefix-XOR, cyclische byte-shift) zonder informatieverlies, draai je elke ronde en elke stap in <strong>exact omgekeerde volgorde</strong> om.</p>
+<ul>
+  <li><code>state = state[1:] + state[:1]</code> → inverse: <code>state = state[-1:] + state[:-1]</code></li>
+  <li><code>for i in range(1, n): state[i] ^= state[i-1]</code> → inverse: <code>for i in reversed(range(1, n)): state[i] ^= state[i-1]</code></li>
+  <li><code>rol(x, k)</code> → inverse: <code>ror(x, k)</code></li>
+  <li><code>x ^= c</code> → inverse: <code>x ^= c</code></li>
+</ul>
+<div class="code-block"><div class="code-bar"><span>Inverse functie patroon (BetterHash)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>def ror(x: int, n: int) -&gt; int:
+    return ((x &gt;&gt; n) | (x &lt;&lt; (8 - n))) &amp; 0xFF
+
+def invert_better_hash(hex_hash: str) -&gt; str:
+    state = bytearray.fromhex(hex_hash)
+    for rnd in reversed(range(8)):
+        # 1. Inverse van state = state[1:] + state[:1]
+        state = state[-1:] + state[:-1]
+        # 2. Inverse van voorwaartse cumulatieve XOR
+        for i in reversed(range(1, len(state))):
+            state[i] ^= state[i - 1]
+        # 3. Inverse van XOR + rol (in omgekeerde volgorde!)
+        for i in range(len(state)):
+            state[i] = ror(state[i], (rnd + i) &amp; 7)
+            state[i] ^= (rnd * 41 + i * 17) &amp; 0xFF
+    return state.decode()</code></pre></div>
+    <div class="tags-line">Tags: betterhash, reverse, rol, ror, xor, invert, custom hash</div>
+  </div>
+</article>
+
+<article class="card" id="hash-birthday" data-cat="hash" data-tags="birthday collision truncated sha256 canonicalize json">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🎂 Birthday Collision op Afgekapte Hash</h2>
+      <p class="card-sub">Vind 2 verschillende berichten met dezelfde N-bit hash-prefix (session1/SecureBank2)</p>
+    </div>
+    <div class="badges"><span class="badge b-hash">Part 3</span><span class="badge b-ex">SecureBank2</span></div>
+  </div>
+  <div class="card-body">
+
+<p>Voor een afgekapte hash van <code>b</code> bits (bv. 32 bits = 8 hex-karakters) zijn gemiddeld slechts <code>~2^(b/2)</code> hashes nodig (voor 32 bits: ~65.536 iteraties, &lt; 0.2 seconden in Python).</p>
+<div class="code-block"><div class="code-bar"><span>Generieke Birthday Collision zoeker (SecureBank2)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import hashlib, json, random, string
+
+def canonicalize(obj: dict) -&gt; bytes:
+    return json.dumps(obj, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=True).encode(&quot;utf-8&quot;)
+
+def find_truncated_collision(make_msg_a, make_msg_b, hex_chars: int = 8):
+    seen = {}
+    while True:
+        a = make_msg_a()
+        raw_a = canonicalize(a)
+        ha = hashlib.sha256(raw_a).hexdigest()[:hex_chars]
+        seen[ha] = raw_a
+
+        b = make_msg_b()
+        raw_b = canonicalize(b)
+        hb = hashlib.sha256(raw_b).hexdigest()[:hex_chars]
+        if hb in seen and seen[hb] != raw_b:
+            return seen[hb], raw_b, hb</code></pre></div>
+    <div class="tags-line">Tags: birthday, collision, truncated, sha256, canonicalize, json</div>
+  </div>
+</article>
+
+<article class="card" id="hash-digest" data-cat="hash" data-tags="digest rtsp http md5 nonce realm wireshark">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>📷 HTTP / RTSP Digest Authentication Formule</h2>
+      <p class="card-sub">MD5 challenge-response verificatie uit netwerkverkeer (session1/SecurityCam)</p>
+    </div>
+    <div class="badges"><span class="badge b-hash">Part 3</span><span class="badge b-ex">SecurityCam</span></div>
+  </div>
+  <div class="card-body">
+
+<div class="formula">HA1 = MD5(username:realm:password)  |  HA2 = MD5(method:uri)  |  response = MD5(HA1:nonce:HA2)</div>
+<p>In RFC 2617 Digest Auth (HTTP/RTSP) wordt het wachtwoord niet in plaintext verzonden, maar een MD5-hash met <code>realm</code>, <code>nonce</code>, <code>method</code> (bv. <code>DESCRIBE</code>) en <code>uri</code>. Omdat <code>HA2</code> constant is per sessie en alle velden behalve het wachtwoord zichtbaar zijn in de pcap, is een zwak wachtwoord lokaal verifieerbaar.</p>
+<div class="code-block"><div class="code-bar"><span>Digest Auth response berekenen in Python</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import hashlib
+
+def digest_response(username: str, realm: str, password: str, method: str, uri: str, nonce: str) -&gt; str:
+    ha1 = hashlib.md5(f&quot;{username}:{realm}:{password}&quot;.encode()).hexdigest()
+    ha2 = hashlib.md5(f&quot;{method}:{uri}&quot;.encode()).hexdigest()
+    return hashlib.md5(f&quot;{ha1}:{nonce}:{ha2}&quot;.encode()).hexdigest()</code></pre></div>
+    <div class="tags-line">Tags: digest, rtsp, http, md5, nonce, realm, wireshark</div>
+  </div>
+</article>
+
+<article class="card" id="hash-json-jwt" data-cat="hash" data-tags="json hmac duplicate key jwt base64url alg none bearer token">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🧾 JSON Parser-Verschillen & JWT Structuur</h2>
+      <p class="card-sub">Duplicate keys bij HMAC-verificatie & JWT base64url header/payload (session1)</p>
+    </div>
+    <div class="badges"><span class="badge b-hash">Part 3</span><span class="badge b-ex">SignedSealed</span><span class="badge b-ex">TokenOfTrust</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. JSON Duplicate Keys &amp; Canonicalisatie (<code>SignedSealedMisinterpreted</code>)</h3>
+<p>RFC 8259 definieert geen uniek gedrag voor dubbele JSON-sleutels. Als een verifier en een applicatie een andere JSON-parser gebruiken (bv. "first-key-wins" vs "last-key-wins"), of als een geldige <code>X-Signature</code> hergebruikt kan worden over een body zoals <code>{"action":"view","role":"admin","role":"user"}</code>, ontstaat interpretatieverschil. <strong>Les:</strong> teken altijd een canonieke representatie en wijs dubbele keys af.</p>
+
+<h3>2. JSON Web Tokens — JWT (<code>TokenOfTrust</code>)</h3>
+<p>Een JWT bestaat uit 3 base64url-gecodeerde delen gescheiden door punten: <code>base64url(header).base64url(payload).signature</code> (zonder <code>=</code> padding). Let op klassieke implementatiefouten:</p>
+<ul>
+  <li>Accepteren van <code>{"alg":"none","typ":"JWT"}</code> met lege signature (<code>header.payload.</code>).</li>
+  <li>Verwarring tussen asymmetrische (<code>RS256</code>) en symmetrische (<code>HS256</code>) verificatie.</li>
+</ul>
+<div class="code-block"><div class="code-bar"><span>JWT decoderen &amp; base64url encoderen in Python</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import base64, json
+
+def b64u_decode(s: str) -&gt; bytes:
+    s += &quot;=&quot; * (-len(s) % 4)
+    return base64.urlsafe_b64decode(s)
+
+def b64u_encode(data: bytes) -&gt; str:
+    return base64.urlsafe_b64encode(data).rstrip(b&quot;=&quot;).decode(&quot;ascii&quot;)
+
+def inspect_jwt(token: str):
+    h, p, sig = token.split(&quot;.&quot;)
+    print(&quot;Header :&quot;, json.loads(b64u_decode(h)))
+    print(&quot;Payload:&quot;, json.loads(b64u_decode(p)))
+    print(&quot;Sig    :&quot;, sig)
+
+# Voorbeeld token opbouwen uit dict:
+header  = b64u_encode(json.dumps({&quot;alg&quot;: &quot;none&quot;, &quot;typ&quot;: &quot;JWT&quot;}, separators=(&quot;,&quot;, &quot;:&quot;)).encode())
+payload = b64u_encode(json.dumps({&quot;user&quot;: &quot;admin&quot;, &quot;role&quot;: &quot;admin&quot;}, separators=(&quot;,&quot;, &quot;:&quot;)).encode())
+jwt_none = f&quot;{header}.{payload}.&quot;
+print(jwt_none)</code></pre></div>
+    <div class="tags-line">Tags: json, hmac, duplicate key, jwt, base64url, alg, none, bearer, token</div>
+  </div>
+</article>
+
+<article class="card" id="asym-number-theory" data-cat="asymmetric" data-tags="number theory fermat euler totient crt primitive root miller rabin rsa rsa-crt rsa-pss mgf1 oaep blinding">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>📐 Part 4 Theorie: Getaltheorie, RSA, RSA-CRT & RSA-PSS</h2>
+      <p class="card-sub">Fermat, Euler, CRT, Discrete Log, Miller-Rabin & basisformules voor RSA / RSA-PSS</p>
+    </div>
+    <div class="badges"><span class="badge b-asym">Part 4</span><span class="badge b-ex">Theorie</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. Belangrijke stellingen uit Getaltheorie (Part 4 Homework)</h3>
+<ul>
+  <li><strong>Fermat's Little Theorem:</strong> als <code>p</code> priem is en <code>p ∤ a</code>: <code>a^(p-1) ≡ 1 (mod p)</code>.</li>
+  <li><strong>Euler's Theorem:</strong> als <code>gcd(a, n) = 1</code>: <code>a^φ(n) ≡ 1 (mod n)</code>, met <code>φ(p·q) = (p-1)(q-1)</code> voor priemgetallen <code>p, q</code>.</li>
+  <li><strong>Chinese Remainder Theorem (CRT):</strong> voor paarsgewijs relatief prieme <code>m1..mk</code> met <code>M = ∏ m_i</code> en <code>M_i = M / m_i</code>:
+    <div class="formula">A ≡ Σ a_i · M_i · (M_i⁻¹ mod m_i) (mod M)</div>
+  </li>
+  <li><strong>Primitieve wortel:</strong> <code>a</code> is primitieve wortel van priem <code>p</code> als de kleinste <code>m &gt; 0</code> met <code>a^m ≡ 1 (mod p)</code> gelijk is aan <code>p - 1</code>.</li>
+  <li><strong>Miller-Rabin priemtest:</strong> probabilistische test; false-positive kans max <code>(1/4)^t</code> na <code>t</code> iteraties.</li>
+</ul>
+
+<h3>2. RSA Basis &amp; RSA-CRT versnelling (~4× sneller)</h3>
+<div class="formula">n = p·q  |  φ(n) = (p-1)(q-1)  |  d ≡ e⁻¹ (mod φ(n))  |  C = M^e mod n  |  M = C^d mod n</div>
+<ul>
+  <li><strong>RSA-CRT decryptie:</strong> <code>Vp = C^(d mod (p-1)) mod p</code>, <code>Vq = C^(d mod (q-1)) mod q</code>, <code>Xp = q·(q⁻¹ mod p)</code>, <code>Xq = p·(p⁻¹ mod q)</code> → <code>M = (Vp·Xp + Vq·Xq) mod n</code>.</li>
+  <li><strong>Timing attacks tegenmaatregel (Blinding):</strong> <code>C' = C·r^e mod n</code> → <code>M' = (C')^d mod n</code> → <code>M = M'·r⁻¹ mod n</code>.</li>
+  <li><strong>CCA tegenmaatregel:</strong> <strong>OAEP</strong> (Optimal Asymmetric Encryption Padding) met random seed en MGF.</li>
+  <li><strong>RSA-PSS signatures:</strong> gebruikt random <code>salt</code>, <code>MGF1</code> (counter-based hash expansie) en trailerbyte <code>0xbc</code>: <code>EM = maskedDB || H || 0xbc</code>, <code>s = EM^d mod n</code>.</li>
+</ul>
+
+    <div class="tags-line">Tags: number theory, fermat, euler, totient, crt, primitive root, miller rabin, rsa, rsa-crt, rsa-pss, mgf1, oaep, blinding</div>
+  </div>
+</article>
+
+<article class="card" id="rsa-factor" data-cat="asymmetric" data-tags="rsa factor factorint totient fermat pollard gcd common factor pem siftingsand">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🔨 RSA Factorisatie: Kleine n, Common Factor, Fermat & Pollard p-1</h2>
+      <p class="card-sub">Alle 4 factorisatiemethoden + export naar PEM (session2/SiftingSand & session3/HTTPS)</p>
+    </div>
+    <div class="badges"><span class="badge b-asym">Part 4</span><span class="badge b-ex">SiftingSand</span><span class="badge b-ex">HTTPS</span></div>
+  </div>
+  <div class="card-body">
+
+<ul>
+  <li><strong>Kleine <code>n</code> (&lt; ~100 bit):</strong> direct met <code>sympy.factorint(n)</code> of <code>sympy.totient(n)</code> (<code>SiftingSand</code>).</li>
+  <li><strong>Common Factor:</strong> meerdere moduli <code>n_i</code> delen een priemfactor → <code>p = math.gcd(n1, n2)</code>.</li>
+  <li><strong>Fermat Factorisatie:</strong> <code>p</code> en <code>q</code> liggen dicht bij elkaar (<code>|p - q|</code> klein) → <code>n = a² - b² = (a-b)(a+b)</code> (<code>HTTPS</code>).</li>
+  <li><strong>Pollard's <code>p-1</code>:</strong> <code>p - 1</code> is B-smooth (bevat enkel kleine priemfactoren).</li>
+</ul>
+<div class="code-block"><div class="code-bar"><span>RSA Factorisatie Toolbox + export naar private.pem</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import math
+from sympy import factorint, totient
+from Crypto.PublicKey import RSA
+
+# 1. Kleine n (SiftingSand)
+def rsa_small_n(n, e):
+    d = pow(e, -1, int(totient(n)))
+    return d
+
+# 2. Common Factor (meerdere n&#x27;s)
+def rsa_common_factor(moduli: list[int]):
+    for i in range(len(moduli)):
+        for j in range(i + 1, len(moduli)):
+            g = math.gcd(moduli[i], moduli[j])
+            if 1 &lt; g &lt; moduli[i]:
+                return i, j, g, moduli[i] // g, moduli[j] // g
+    return None
+
+# 3. Fermat Factorisatie (p ≈ q, bv. session3/HTTPS)
+def fermat_factor(n: int, max_steps: int = 10_000_000):
+    a = math.isqrt(n)
+    if a * a &lt; n:
+        a += 1
+    for _ in range(max_steps):
+        b2 = a * a - n
+        b = math.isqrt(b2)
+        if b * b == b2:
+            return a - b, a + b
+        a += 1
+    return None
+
+# 4. Pollard&#x27;s p-1 (p-1 heeft kleine priemfactoren)
+def pollard_pm1(n: int, B: int = 100_000):
+    a = 2
+    for j in range(2, B):
+        a = pow(a, j, n)
+        if j % 100 == 0:
+            g = math.gcd(a - 1, n)
+            if 1 &lt; g &lt; n:
+                return g, n // g
+    g = math.gcd(a - 1, n)
+    return (g, n // g) if 1 &lt; g &lt; n else None
+
+# Private key opslaan als PEM (voor Wireshark TLS decryptie!)
+def save_rsa_pem(p: int, q: int, e: int, filename: str = &quot;private.pem&quot;):
+    n = p * q
+    d = pow(e, -1, (p - 1) * (q - 1))
+    key = RSA.construct((n, e, d, p, q))
+    with open(filename, &quot;wb&quot;) as f:
+        f.write(key.export_key(&quot;PEM&quot;))</code></pre></div>
+    <div class="tags-line">Tags: rsa, factor, factorint, totient, fermat, pollard, gcd, common factor, pem, siftingsand</div>
+  </div>
+</article>
+
+<article class="card" id="rsa-small-e" data-cat="asymmetric" data-tags="rsa hastad broadcast crt e=3 small e integer_nthroot cube root">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>📡 RSA Kleine e (Directe Wortel) & Håstad Broadcast (CRT)</h2>
+      <p class="card-sub">Kleine exponent e=3 met M^e < n of e verschillende moduli (TheGroupChat & TheBetterGroupChat)</p>
+    </div>
+    <div class="badges"><span class="badge b-asym">Part 4</span><span class="badge b-ex">TheGroupChat</span><span class="badge b-ex">TheBetterGroupChat</span></div>
+  </div>
+  <div class="card-body">
+
+<ul>
+  <li><strong>Geval A (<code>M^e &lt; n</code>, <code>TheGroupChat</code>):</strong> geen modulo-reductie → <code>C = M^e</code> exact in ℤ (herkenbaar aan identieke ciphertexts <code>c1 == c2 == c3</code> bij <code>e = 3</code>).</li>
+  <li><strong>Geval B (Håstad Broadcast, <code>TheBetterGroupChat</code>):</strong> zelfde ongepadd bericht <code>M</code> versleuteld naar <code>e</code> ontvangers met verschillende <code>n1..ne</code>. Met CRT vind je <code>C = M^e mod (n1···ne) = M^e</code>, daarna <code>e</code>-de wortel nemen.</li>
+  <li><strong>Tegenmaatregel:</strong> unieke pseudorandom padding (OAEP) per encryptie.</li>
+</ul>
+<div class="code-block"><div class="code-bar"><span>Directe e-de wortel &amp; Håstad Broadcast via CRT</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>from sympy import integer_nthroot
+from sympy.ntheory.modular import crt
+from Crypto.Util.number import long_to_bytes
+
+# Geval A: directe e-de wortel (M^e &lt; n)
+def solve_small_m(c: int, e: int = 3) -&gt; bytes:
+    m, exact = integer_nthroot(c, e)
+    assert exact, &quot;Geen exacte wortel -&gt; probeer CRT!&quot;
+    return long_to_bytes(m)
+
+# Geval B: Håstad&#x27;s Broadcast Attack (lijst van e moduli en e ciphertexts)
+def solve_hastad(moduli: list[int], ciphertexts: list[int], e: int = 3) -&gt; bytes:
+    C, N = crt(moduli, ciphertexts)
+    m, exact = integer_nthroot(int(C), e)
+    assert exact, &quot;CRT resultaat is geen exacte e-de macht!&quot;
+    return long_to_bytes(m)</code></pre></div>
+    <div class="tags-line">Tags: rsa, hastad, broadcast, crt, e=3, small e, integer_nthroot, cube root</div>
+  </div>
+</article>
+
+<article class="card" id="rsa-common-mod" data-cat="asymmetric" data-tags="rsa common modulus egcd bezout e1 e2 freekeys">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>👯 RSA Common Modulus (Zelfde n, Verschillende e)</h2>
+      <p class="card-sub">Herstel M zonder d via Extended Euclidean Algorithm (session2/FreeKeys)</p>
+    </div>
+    <div class="badges"><span class="badge b-asym">Part 4</span><span class="badge b-ex">FreeKeys</span></div>
+  </div>
+  <div class="card-body">
+
+<div class="formula">a·e1 + b·e2 = 1  ⇒  c1^a · c2^b ≡ M^(a·e1 + b·e2) = M (mod n)</div>
+<p>Werkt wanneer hetzelfde bericht <code>M</code> versleuteld is onder dezelfde modulus <code>n</code> met twee publieke exponenten <code>e1, e2</code> waarvoor <code>gcd(e1, e2) = 1</code>. (Als <code>g = gcd(e1, e2) &gt; 1</code>, levert de formule <code>M^g mod n</code> op → probeer <code>integer_nthroot</code>.)</p>
+<div class="code-block"><div class="code-bar"><span>RSA Common Modulus oplossing (FreeKeys)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>from Crypto.Util.number import long_to_bytes
+
+def egcd(a: int, b: int):
+    if a == 0:
+        return b, 0, 1
+    g, x1, y1 = egcd(b % a, a)
+    return g, y1 - (b // a) * x1, x1
+
+def rsa_common_modulus(n: int, e1: int, e2: int, c1: int, c2: int) -&gt; bytes:
+    g, a, b = egcd(e1, e2)
+    assert g == 1, f&quot;gcd(e1, e2) = {g} != 1&quot;
+    # Python 3.8+ pow() handelt negatieve exponenten direct af via modulaire inverse!
+    m = (pow(c1, a, n) * pow(c2, b, n)) % n
+    return long_to_bytes(m)</code></pre></div>
+    <div class="tags-line">Tags: rsa, common modulus, egcd, bezout, e1, e2, freekeys</div>
+  </div>
+</article>
+
+<article class="card" id="rsa-wiener" data-cat="asymmetric" data-tags="rsa wiener small d large e continued fraction convergents sportscar">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🏎️ RSA Wiener's Methode (Kleine d / Enorm Grote e)</h2>
+      <p class="card-sub">Kettingbreuk-convergenten van e/n wanneer d < (1/3)·n^(1/4) (session2/SportsCarDesire)</p>
+    </div>
+    <div class="badges"><span class="badge b-asym">Part 4</span><span class="badge b-ex">SportsCarDesire</span></div>
+  </div>
+  <div class="card-body">
+
+<p><strong>Herkenning:</strong> <code>e</code> is niet <code>65537</code>, maar bijna even groot als <code>n</code> (veel cijfers!). Als <code>d &lt; (1/3)·n^(1/4)</code>, dan is <code>k/d</code> een convergent van de kettingbreukontwikkeling van <code>e/n</code>.</p>
+<div class="code-block"><div class="code-bar"><span>Wiener&#x27;s kettingbreuk-methode (SportsCarDesire)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import math
+from Crypto.Util.number import long_to_bytes
+
+def convergents(num: int, den: int):
+    ni, di = (0, 1), (1, 0)
+    while den != 0:
+        q = num // den
+        num, den = den, num % den
+        ni = (ni[1], q * ni[1] + ni[0])
+        di = (di[1], q * di[1] + di[0])
+        yield ni[1], di[1]
+
+def wiener(n: int, e: int):
+    for k, d in convergents(e, n):
+        if k == 0 or (e * d - 1) % k != 0:
+            continue
+        phi = (e * d - 1) // k
+        s = n - phi + 1          # p + q
+        disc = s * s - 4 * n     # (p - q)^2
+        if s &lt;= 0 or disc &lt; 0:
+            continue
+        r = math.isqrt(disc)
+        if r * r == disc:
+            p, q = (s + r) // 2, (s - r) // 2
+            if p * q == n:
+                return p, q, d
+    return None
+
+# p, q, d = wiener(n, e)
+# print(long_to_bytes(pow(c, d, n)))</code></pre></div>
+    <div class="tags-line">Tags: rsa, wiener, small d, large e, continued fraction, convergents, sportscar</div>
+  </div>
+</article>
+
+<article class="card" id="rsa-cca" data-cat="asymmetric" data-tags="rsa cca chosen ciphertext malleability blinding homomorphic oaep">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🪞 RSA Multiplicatieve Homomorfie & Blinding (CCA)</h2>
+      <p class="card-sub">Textbook RSA zonder OAEP/PSS padding (Part 4 slides p. 55–57)</p>
+    </div>
+    <div class="badges"><span class="badge b-asym">Part 4</span><span class="badge b-ex">Slides</span></div>
+  </div>
+  <div class="card-body">
+
+<div class="formula">E(M1) · E(M2) ≡ E(M1 · M2) (mod n)   |   C' = C · r^e mod n  ⇒  (C')^d ≡ M · r (mod n)</div>
+<ul>
+  <li><strong>Decryptie-oracle weigert target <code>C</code>:</strong> kies <code>r = 2</code>, vraag decryptie van <code>C' = (C · pow(r, e, n)) % n</code> → krijg <code>Y</code> → bereken <code>M = (Y · pow(r, -1, n)) % n</code>.</li>
+  <li><strong>Signature-oracle weigert target <code>M</code>:</strong> factoriseer <code>M = M1·M2</code> en vermenigvuldig hun signatures, of blind met <code>M' = M·r^e mod n</code> → <code>S = S'·r⁻¹ mod n</code>.</li>
+</ul>
+<div class="code-block"><div class="code-bar"><span>RSA Blinding helper</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>r = 2
+c_blinded = (C * pow(r, e, n)) % n
+# y = oracle_decrypt(c_blinded)
+m = (y * pow(r, -1, n)) % n</code></pre></div>
+    <div class="tags-line">Tags: rsa, cca, chosen ciphertext, malleability, blinding, homomorphic, oaep</div>
+  </div>
+</article>
+
+<article class="card" id="elgamal-dsa" data-cat="asymmetric" data-tags="elgamal dsa nonce reuse related nonce discrete log bsgs pohlig hellman doubleentry fresheverytime asymmetricnonsense">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🌀 ElGamal, DSA & Discrete Log (BSGS)</h2>
+      <p class="card-sub">Nonce Reuse, Related Nonce (k2 = k1 + Δ), en Baby-Step Giant-Step (AsymmetricNonsense, FreshEveryTime, DoubleEntry, SSH)</p>
+    </div>
+    <div class="badges"><span class="badge b-asym">Part 4</span><span class="badge b-ex">ElGamal</span><span class="badge b-ex">DSA</span><span class="badge b-ex">BSGS</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. ElGamal Formules (notatie: slides <code>(q, α, XA, YA)</code> = code <code>(p, g, x, y)</code>)</h3>
+<div class="formula">y = g^x mod p  |  Enc: K = y^k mod p, C1 = g^k mod p, C2 = K·M mod p  |  Dec: K = C1^x mod p, M = C2·K⁻¹ mod p</div>
+<ul>
+  <li><strong>ElGamal Nonce Reuse (<code>c1_1 == c1_2</code>, <code>AsymmetricNonsense</code>):</strong> <code>M2 = C2_1⁻¹ · C2_2 · M1 mod p</code>.</li>
+  <li><strong>ElGamal Related Nonce (<code>k2 = k1 + Δ</code>, <code>FreshEveryTime</code>):</strong> zoek kleine <code>Δ</code> zodat <code>c1_f == c1_k · g^Δ mod p</code>; dan is <code>K_f = K_k · y^Δ mod p</code> (met <code>K_k = c2_k · M_k⁻¹ mod p</code>).</li>
+</ul>
+
+<h3>2. DSA Formules &amp; Nonce-herstel</h3>
+<div class="formula">r = (g^k mod p) mod q   |   s = k⁻¹ · (H(m) + x·r) mod q</div>
+<ul>
+  <li><strong>DSA Nonce Reuse (<code>r1 == r2</code>, <code>DoubleEntry</code>):</strong>
+    <code>k = (h1 - h2) · (s1 - s2)⁻¹ mod q</code>, en <code>x = (s1·k - h1) · r1⁻¹ mod q</code>. Verifieer altijd met <code>pow(g, x, p) == y</code>!</li>
+  <li><strong>DSA Related Nonce (<code>k2 = k1 + Δ</code>):</strong>
+    <code>x = (s2·h1 - s1·h2 + s1·s2·Δ) · (s1·r2 - s2·r1)⁻¹ mod q</code> (probeer <code>Δ ∈ [-1000..1000]</code> en check <code>pow(g, x, p) == y</code>).</li>
+</ul>
+<div class="code-block"><div class="code-bar"><span>ElGamal (Nonce Reuse &amp; Related), DSA (Nonce Reuse &amp; Related) + BSGS</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import hashlib
+from sympy import discrete_log
+from Crypto.Util.number import bytes_to_long, long_to_bytes
+
+# --- ElGamal: Nonce Reuse (c1_1 == c1_2) ---
+def elgamal_nonce_reuse(p, m1_bytes, c2_known, c2_flag):
+    m1 = bytes_to_long(m1_bytes)
+    m2 = (pow(c2_known, -1, p) * c2_flag * m1) % p
+    return long_to_bytes(m2)
+
+# --- ElGamal: Related Nonce (k2 = k1 + delta) ---
+def elgamal_related_nonce(p, g, y, m1_bytes, c1_k, c2_k, c1_f, c2_f, max_d=1000):
+    m1 = bytes_to_long(m1_bytes)
+    K_k = (c2_k * pow(m1, -1, p)) % p
+    d = next(i for i in range(-max_d, max_d + 1) if (c1_k * pow(g, i, p)) % p == c1_f)
+    K_f = (K_k * pow(y, d, p)) % p
+    return long_to_bytes((c2_f * pow(K_f, -1, p)) % p)
+
+# --- DSA: Nonce Reuse (r1 == r2) ---
+def dsa_nonce_reuse(p, q, g, y, m1: bytes, r1: int, s1: int, m2: bytes, r2: int, s2: int):
+    assert r1 == r2
+    H = lambda m: int.from_bytes(hashlib.sha256(m).digest(), &quot;big&quot;) % q
+    h1, h2 = H(m1), H(m2)
+    k = ((h1 - h2) * pow(s1 - s2, -1, q)) % q
+    x = ((s1 * k - h1) * pow(r1, -1, q)) % q
+    assert pow(g, x, p) == y
+    return x, k
+
+# --- Baby-Step Giant-Step (BSGS) voor discrete log g^x ≡ target (mod p), x &lt; 2^bits ---
+def bsgs(g: int, target: int, p: int, bits: int = 32) -&gt; int:
+    m = 1 &lt;&lt; (bits // 2)
+    table = {}
+    cur = 1
+    for j in range(m):
+        table[cur] = j
+        cur = (cur * g) % p
+    factor = pow(g, -m, p)
+    gamma = target
+    for i in range(m):
+        if gamma in table:
+            return i * m + table[gamma]
+        gamma = (gamma * factor) % p
+    raise ValueError(&quot;Exponent niet gevonden in bereik&quot;)
+
+# Voor kleine p of smooth p-1: x = discrete_log(p, y, g)</code></pre></div>
+    <div class="tags-line">Tags: elgamal, dsa, nonce, reuse, related nonce, discrete log, bsgs, pohlig hellman, doubleentry, fresheverytime, asymmetricnonsense</div>
+  </div>
+</article>
+
+<article class="card" id="trust-directory" data-cat="trust" data-tags="mutual trust diffie hellman dh mitm directory phonebook master keys kdc subgroup">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🤝 Part 5: Key Distribution, Diffie-Hellman & Public Key Directories</h2>
+      <p class="card-sub">Master keys, DH MitM & subgroup checks, 4 public-key distributiemethodes (session2/PhoneBook)</p>
+    </div>
+    <div class="badges"><span class="badge b-trust">Part 5</span><span class="badge b-ex">PhoneBook</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. Aantal Master Keys (klassieke theorievraag)</h3>
+<ul>
+  <li><strong>Decentralized symmetric:</strong> <code>N(N - 1) / 2</code> master keys (elke host max <code>N - 1</code>).</li>
+  <li><strong>Centrale KDC:</strong> <code>N</code> master keys (één per host met KDC).</li>
+  <li><strong>Kerberos inter-realm (v4):</strong> <code>N(N - 1) / 2</code> key exchanges tussen <code>N</code> realms.</li>
+</ul>
+
+<h3>2. Diffie-Hellman Key Exchange &amp; Validatie</h3>
+<div class="formula">YA = α^(XA) mod q  |  YB = α^(XB) mod q  |  K = YB^(XA) ≡ YA^(XB) (mod q)</div>
+<ul>
+  <li><strong>MitM zonder authenticatie:</strong> zonder digitale handtekening of certificaat kan een tussenpersoon <code>YA</code> en <code>YB</code> vervangen door eigen waarden en twee aparte sessiesleutels opzetten.</li>
+  <li><strong>Subgroup / zwakke publieke waarden:</strong> een veilige implementatie moet controleren dat <code>1 &lt; Y &lt; p - 1</code> (anders leidt <code>Y = 1</code> tot <code>K = 1</code>, <code>Y = 0</code> tot <code>K = 0</code>, en <code>Y = p - 1</code> tot <code>K ∈ {1, p-1}</code>).</li>
+</ul>
+
+<h3>3. Vier Public-Key Distributietechnieken</h3>
+<ol>
+  <li><strong>Public Announcement:</strong> geen authenticatie, iedereen kan sleutels publiceren onder andermans naam.</li>
+  <li><strong>Publicly Available Directory:</strong> vereist veilige registratie; een open directory zonder authenticatie laat iedereen een eigen sleutel registreren (<code>PhoneBook</code>).</li>
+  <li><strong>Public-Key Authority:</strong> online autoriteit tekent antwoorden met timestamp + nonces (bottleneck).</li>
+  <li><strong>Public-Key Certificates (X.509):</strong> offline uitwisselbaar, gesigned door een vertrouwde CA.</li>
+</ol>
+<div class="code-block"><div class="code-bar"><span>ElGamal sleutelpaar registreren in open directory &amp; decrypten (PhoneBook)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import requests
+from Crypto.Util.number import long_to_bytes
+
+URL = &quot;http://cns-test.idlab.uantwerpen.be:50011&quot;
+params = requests.get(f&quot;{URL}/params&quot;).json()
+p, g = params[&quot;p&quot;], params[&quot;g&quot;]
+
+x = 12345678901234567890123456789  # eigen geheime exponent (1 &lt; x &lt; p-1)
+y = pow(g, x, p)
+
+requests.post(f&quot;{URL}/directory&quot;, json={&quot;name&quot;: &quot;mijn_naam&quot;, &quot;y&quot;: y})
+res = requests.get(f&quot;{URL}/send?to=mijn_naam&quot;).json()
+
+K = pow(res[&quot;c1&quot;], x, p)
+m = (res[&quot;c2&quot;] * pow(K, -1, p)) % p
+print(long_to_bytes(m).decode())</code></pre></div>
+    <div class="tags-line">Tags: mutual trust, diffie hellman, dh, mitm, directory, phonebook, master keys, kdc, subgroup</div>
+  </div>
+</article>
+
+<article class="card" id="trust-kdc-x509-kerberos" data-cat="trust" data-tags="kdc replay x509 ca crl certificate kerberos tgt tgs authenticator pcbc">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🏛️ KDC, X.509 Certificaten & Kerberos v4 vs v5</h2>
+      <p class="card-sub">Replay-preventie, CA-ketens, CRL, Ticket vs Authenticator en v4→v5 verbeteringen (Part 5 slides)</p>
+    </div>
+    <div class="badges"><span class="badge b-trust">Part 5</span><span class="badge b-ex">Theorie</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. KDC &amp; Replay-preventie (slides p. 51–56)</h3>
+<ul>
+  <li><strong>Timeliness:</strong> tegen replay via sequence numbers (state), timestamps (kloksynchronisatie), of challenge/response met <strong>nonce</strong>.</li>
+  <li><strong>Zwakke KDC-flow:</strong> als <code>A → B: E(Kb, [Ks || ID_A])</code> zonder tijdslimiet verstuurd wordt, kan iemand die een <em>oude</em> sessiesleutel <code>Ks</code> kent dat ticket opnieuw afspelen en de nonce-challenge <code>f(N2)</code> zelf beantwoorden.</li>
+  <li><strong>Oplossing:</strong> <code>B</code> stuurt eerst een lokale vervaltijd <code>Tb</code> (t.o.v. B's eigen klok → geen kloksynchronisatie nodig) die de KDC meeneemt in <code>E(Kb, [ID_A || Ks || Tb])</code>.</li>
+</ul>
+
+<h3>2. X.509 Certificaten &amp; CA Chain of Trust</h3>
+<ul>
+  <li>Notatie: <code>Y&lt;&lt;X&gt;&gt;</code> = certificaat voor <code>X</code> ondertekend door CA <code>Y</code>.</li>
+  <li><strong>Forward certificaat van X:</strong> uitgegeven door een andere CA (<code>W&lt;&lt;X&gt;&gt;</code>). <strong>Reverse certificaat van X:</strong> uitgegeven door X voor een andere CA (<code>X&lt;&lt;W&gt;&gt;</code>).</li>
+  <li><strong>CRL (Certificate Revocation List):</strong> door CA gesignde lijst met serienummers van ingetrokken maar nog niet verlopen certificaten.</li>
+  <li><strong>Validatiechecklist:</strong> controleer CA-handtekening, keten tot vertrouwde root, geldigheidsdatum (<code>NotBefore</code>/<code>NotAfter</code>), <code>Subject/CN/SAN</code> en CRL/OCSP.</li>
+</ul>
+
+<h3>3. Kerberos v4 vs v5 (100% symmetrische cryptografie)</h3>
+<ol>
+  <li><code>C ↔ AS</code> (Authentication Server): verkrijg <strong>TGT</strong> (<code>Ticket_tgs</code>, versleuteld met <code>K_tgs</code>) + sessiesleutel <code>K_{c,tgs}</code> (versleuteld met <code>K_c</code> uit wachtwoord).</li>
+  <li><code>C ↔ TGS</code> (Ticket Granting Server): stuur <code>ID_v || Ticket_tgs || Authenticator_c</code> → verkrijg <strong>Service Ticket</strong> (<code>Ticket_v</code>) + <code>K_{c,v}</code>.</li>
+  <li><code>C ↔ V</code> (Application Server): stuur <code>Ticket_v || Authenticator_c</code> → optioneel mutual auth (<code>TS + 1</code> in v4; <code>TS</code> in v5).</li>
+</ol>
+<div class="callout">
+  <strong>Ticket vs Authenticator:</strong> een <em>Ticket</em> is herbruikbaar binnen zijn geldigheidsduur (distribueert sleutel + identiteit veilig via server-key); een <em>Authenticator</em> (<code>E(K_sess, [ID_c || AD_c || TS])</code>) is eenmalig en kort geldig als versheidsbewijs.
+</div>
+<p><strong>5 zwakheden van Kerberos v4 (opgelost in v5 / RFC 4120):</strong></p>
+<ol>
+  <li>Enkel <strong>DES</strong> → v5 ondersteunt elk algoritme.</li>
+  <li><strong>PCBC mode</strong> (kwetsbaar voor verwisselen van ciphertext-blokken) → v5 gebruikt CBC + expliciete checksum.</li>
+  <li><strong>Dubbele encryptie</strong> van tickets → verwijderd in v5.</li>
+  <li><strong>Geen pre-authenticatie</strong> (AS-antwoord opvraagbaar voor elke user → offline wachtwoord-risico) → v5 voegt pre-auth toe.</li>
+  <li><strong>Geen sub-session keys</strong> → v5 voegt <code>SubKey</code> en <code>Seq #</code> toe + langere/flexibele start- en eindtijden.</li>
+</ol>
+
+    <div class="tags-line">Tags: kdc, replay, x509, ca, crl, certificate, kerberos, tgt, tgs, authenticator, pcbc</div>
+  </div>
+</article>
+
+<article class="card" id="net-wifi" data-cat="network" data-tags="wifi 802.11i wep wpa2 wpa3 tkip ccmp pmk ptk kck mic eapol pbkdf2 krack sae handshake">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>📶 Wi-Fi Security (802.11i / WPA2 / WPA3) & 4-Way Handshake</h2>
+      <p class="card-sub">WEP → WPA2 (TKIP vs CCMP), PMK→PTK sleutelhiërarchie, KRACK, WPA3 SAE (session3/Handshake)</p>
+    </div>
+    <div class="badges"><span class="badge b-net">Part 6</span><span class="badge b-ex">Handshake</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. Evolutie &amp; Protocollen (Part 6 slides p. 7–34)</h3>
+<ul>
+  <li><strong>WEP (1997):</strong> RC4 + 24-bit IV + CRC-32 (geen echte MAC) → gebroken (FMS-analyse).</li>
+  <li><strong>WPA2 — TKIP:</strong> software-compatibel met WEP-hardware; gebruikt <strong>RC4</strong> + 64-bit <strong>Michael MIC</strong>.</li>
+  <li><strong>WPA2 — CCMP (standaard):</strong> gebruikt <strong>AES-128 in CTR-mode</strong> (vertrouwelijkheid) + <strong>CBC-MAC</strong> (integriteit).</li>
+  <li><strong>4-Way Handshake:</strong> bewijst bezit van <code>PMK</code> zonder hem te versturen en leidt verse <code>PTK</code> af uit <code>PMK</code>, <code>ANonce</code>, <code>SNonce</code>, <code>MAC_AP</code> en <code>MAC_STA</code>:
+    <ul>
+      <li><strong>M1 (AP → STA):</strong> <code>ANonce</code> + MAC AP.</li>
+      <li><strong>M2 (STA → AP):</strong> <code>SNonce</code> + <strong>MIC</strong> (berekend met <code>KCK</code> over EAPOL-frame met MIC-veld op 16 null-bytes).</li>
+      <li><strong>M3 (AP → STA):</strong> versleutelde <code>GTK</code> (met <code>KEK</code>) + MIC.</li>
+      <li><strong>M4 (STA → AP):</strong> bevestiging + MIC.</li>
+    </ul>
+  </li>
+  <li><strong>KRACK (Vanhoef, 2017):</strong> herinstallatie van reeds gebruikte PTK door M4 tegen te houden zodat AP M3 opnieuw stuurt → reset van nonce/replay-counter → nonce-hergebruik.</li>
+  <li><strong>WPA3:</strong> vervangt PSK 4-way handshake door <strong>SAE (Dragonfly)</strong> — bestand tegen offline woordenlijst-verificatie en biedt forward secrecy.</li>
+</ul>
+
+<h3>2. WPA2 Sleutelafleiding &amp; MIC-verificatie (<code>session3/Handshake</code>)</h3>
+<div class="formula">PMK = PBKDF2-HMAC-SHA1(passphrase, SSID, 4096, 32B)   |   PTK = PRF-512(PMK, "Pairwise key expansion ", min/max MAC || min/max Nonce)</div>
+<p><code>KCK = PTK[0:16]</code> (voor EAPOL MIC), <code>KEK = PTK[16:32]</code> (voor GTK wrap), <code>TK = PTK[32:48]</code> (voor CCMP dataverkeer). Zodra de passphrase bekend is: in Wireshark via <code>Preferences → IEEE 802.11 → Decryption keys → wpa-pwd → passphrase:SSID</code> het HTTP-verkeer ontsleutelen.</p>
+<div class="code-block"><div class="code-bar"><span>WPA2-PSK sleutelafleiding &amp; EAPOL M2 MIC-check (Handshake)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import hashlib, hmac
+
+def derive_wpa2_kck(passphrase: str, ssid: str, mac_aa: bytes, mac_sa: bytes, anonce: bytes, snonce: bytes, iters: int = 4096):
+    pmk = hashlib.pbkdf2_hmac(&quot;sha1&quot;, passphrase.encode(), ssid.encode(), iters, dklen=32)
+    data = min(mac_aa, mac_sa) + max(mac_aa, mac_sa) + min(anonce, snonce) + max(anonce, snonce)
+    label = b&quot;Pairwise key expansion\x00&quot;
+    ptk = b&quot;&quot;.join(hmac.new(pmk, label + data + bytes([i]), hashlib.sha1).digest() for i in range(4))
+    return pmk, ptk[:64], ptk[:16]  # (PMK, PTK, KCK)
+
+def verify_eapol_mic(kck: bytes, eapol_raw: bytes) -&gt; bool:
+    # eapol_raw = alles ná EtherType 0x888e; MIC zit op bytes [81:97]
+    target_mic = eapol_raw[81:97]
+    eapol_zeroed = eapol_raw[:81] + (b&quot;\x00&quot; * 16) + eapol_raw[97:]
+    calc_mic = hmac.new(kck, eapol_zeroed, hashlib.sha1).digest()[:16]
+    return calc_mic == target_mic</code></pre></div>
+    <div class="tags-line">Tags: wifi, 802.11i, wep, wpa2, wpa3, tkip, ccmp, pmk, ptk, kck, mic, eapol, pbkdf2, krack, sae, handshake</div>
+  </div>
+</article>
+
+<article class="card" id="net-ipsec" data-cat="network" data-tags="ipsec transport mode tunnel mode esp ah spi sa spd sad anti-replay ike vpn">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🛡️ IPsec (Transport vs Tunnel, ESP vs AH, Anti-Replay & IKE)</h2>
+      <p class="card-sub">Netwerklaag-beveiliging overzicht uit Part 6 slides (p. 36–56)</p>
+    </div>
+    <div class="badges"><span class="badge b-net">Part 6</span><span class="badge b-ex">Theorie</span></div>
+  </div>
+  <div class="card-body">
+
+<table>
+  <thead>
+    <tr><th>Aspect</th><th>Optie A</th><th>Optie B</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Modes</strong></td><td><strong>Transport mode:</strong> enkel IP-payload beveiligd (originele IP-header blijft zichtbaar); host-to-host.</td><td><strong>Tunnel mode:</strong> hele IP-pakket ingekapseld + nieuwe buitenste IP-header; gateway/VPN (routers zien binnenste IP's niet).</td></tr>
+    <tr><td><strong>Protocollen</strong></td><td><strong>ESP (Encapsulating Security Payload):</strong> vertrouwelijkheid + optioneel integriteit/authenticatie + anti-replay.</td><td><strong>AH (Authentication Header):</strong> enkel authenticatie &amp; integriteit (inclusief onveranderlijke IP-headervelden), géén encryptie.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><strong>Architectuur:</strong> <strong>SPD</strong> (Security Policy Database: discard / bypass / protect) wijst naar een <strong>SA</strong> (Security Association, unidirectioneel, geïdentificeerd door <code>SPI + Dest IP + Protocol</code>) in de <strong>SAD</strong>.</li>
+  <li><strong>Anti-Replay Sliding Window:</strong> hoogste geziene sequence number <code>N</code>, windowgrootte <code>W</code> (bv. 64). Pakketten met <code>SN ≤ N - W</code> of reeds ontvangen <code>SN</code> worden gedropt. Bij <code>2³² - 1</code> moet nieuwe SA onderhandeld worden.</li>
+  <li><strong>IKE (Internet Key Exchange):</strong> onderhandelt SA's en sessiesleutels (o.b.v. Diffie-Hellman + authenticatie).</li>
+</ul>
+
+    <div class="tags-line">Tags: ipsec, transport mode, tunnel mode, esp, ah, spi, sa, spd, sad, anti-replay, ike, vpn</div>
+  </div>
+</article>
+
+<article class="card" id="net-tls" data-cat="network" data-tags="tls ssl https handshake prf master secret poodle padding oracle cbc pkcs7 heartbeat rfc6520 wireshark">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🔒 TLS / HTTPS, CBC Padding Oracle (POODLE) & RFC 6520 Heartbeat</h2>
+      <p class="card-sub">TLS Record Layer, Handshake, RSA→PEM decryptie, Padding Oracle formules & Heartbeat structuur</p>
+    </div>
+    <div class="badges"><span class="badge b-net">Part 6</span><span class="badge b-ex">HTTPS</span><span class="badge b-ex">TLS</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. TLS Architectuur &amp; Handshake (Part 6 slides p. 58–73)</h3>
+<ul>
+  <li><strong>TLS Record Layer header (5 bytes):</strong> <code>[ContentType: 1B][Version: 2B][Length: 2B]</code>. ContentTypes: <code>20</code> ChangeCipherSpec, <code>21</code> Alert, <code>22</code> Handshake, <code>23</code> ApplicationData, <code>24</code> Heartbeat. Max fragment = <code>2¹⁴ = 16384</code> bytes.</li>
+  <li><strong>4 Handshake fases:</strong> (1) ClientHello / ServerHello (cipher suite, randoms), (2) Server Certificate / KeyExchange / ServerHelloDone, (3) ClientKeyExchange (<code>pre_master_secret</code> via RSA of DH) + optioneel ClientCert, (4) ChangeCipherSpec + Finished.</li>
+  <li><strong>Sleutelafleiding:</strong> <code>pre_master_secret</code> → via <strong>PRF</strong> → 48-byte <code>master_secret</code> → via PRF → client/server write MAC secrets, write keys en IV's.</li>
+  <li><strong>HTTPS PCAP met zwakke RSA key (<code>session3/HTTPS</code>):</strong> haal modulus <code>N</code> en <code>e</code> uit Server Certificate in Wireshark → factoriseer <code>N</code> (bv. Fermat) → exporteer <code>private.pem</code> → laad in Wireshark TLS RSA keys list.</li>
+</ul>
+
+<h3>2. POODLE &amp; CBC Padding Oracle Formules (Part 6 slides p. 77–81)</h3>
+<p><strong>POODLE:</strong> forceer downgrade naar SSL 3.0 + gebruik padding oracle op CBC-blokken. Bij PKCS#7 padding eindigt een geldig blok op <code>0x01</code>, <code>0x02 0x02</code>, ..., <code>0x10×16</code>.</p>
+<div class="formula">I2[L] = C1'[L] ⊕ pad_byte     |     P2[L] = C1[L] ⊕ I2[L]</div>
+<p><em>Voorbeeld uit slides p. 81:</em> gegeven <code>C1[L] = 0x24</code> en valide 1-byte padding (<code>0x01</code>) bij <code>C1'[L] = 0x94</code> → <code>I2[L] = 0x94 ⊕ 0x01 = 0x95</code> → <code>P2[L] = 0x24 ⊕ 0x95 = 0xB1</code>. Voor byte <code>L-1</code> zet je <code>C1'[L] = I2[L] ⊕ 0x02</code> en varieer je <code>C1'[L-1]</code> (gebruik ook de <strong>⚡ Tools → PO Byte</strong> calculator bovenaan!).</p>
+
+<h3>3. TLS Heartbeat Extension (RFC 6520, Part 6 slides p. 75)</h3>
+<ul>
+  <li><strong>Structuur van een HeartbeatMessage (ContentType <code>24</code> = <code>0x18</code>):</strong> <code>[type: 1B (1=Req, 2=Resp)][payload_length: 2B][payload: N bytes][padding: ≥16B]</code>.</li>
+  <li><strong>Oorzaak OpenSSL 1.0.1 bug (slides p. 75):</strong> ontbrekende lengtecontrole voor <code>memcpy(bp, pl, payloadsize)</code> waardoor een te groot opgegeven <code>payload_length</code> ervoor zorgde dat geheugen voorbij de werkelijke payload teruggekopieerd werd.</li>
+  <li><strong>Let op met Python <code>ssl</code>:</strong> Python's high-level <code>ssl</code> module abstraheert de TLS Record Layer weg; ruwe record-inspectie vereist directe parsing van de 5-byte TLS record header over een TCP-socket.</li>
+</ul>
+
+    <div class="tags-line">Tags: tls, ssl, https, handshake, prf, master secret, poodle, padding oracle, cbc, pkcs7, heartbeat, rfc6520, wireshark</div>
+  </div>
+</article>
+
+<article class="card" id="net-ssh" data-cat="network" data-tags="ssh kexinit kexdh newkeys bsgs aes-ctr mpint port forwarding tunnel scapy">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🐚 SSH Protocol, Key Derivation, Port Forwarding & PCAP Decryptie</h2>
+      <p class="card-sub">Transport/Auth/Connection stack, DH exchange hash H, keys A–F & BSGS (session3/SSH)</p>
+    </div>
+    <div class="badges"><span class="badge b-net">Part 6</span><span class="badge b-ex">SSH</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. SSH Architectuur &amp; Port Forwarding (Part 6 slides p. 84–98)</h3>
+<ul>
+  <li><strong>3 lagen bovenop TCP:</strong> (1) <em>Transport Layer</em> (server auth, DH key exchange, encryptie, integriteit), (2) <em>User Authentication</em> (publickey/password), (3) <em>Connection Protocol</em> (multiplexing van logische kanalen &amp; tunnels).</li>
+  <li><strong>Pakketformaat:</strong> <code>[4B packet_length][1B padding_length][payload][random_padding][MAC]</code> (MAC berekend over <code>seq_num || unencrypted_packet</code>).</li>
+  <li><strong>Local Port Forwarding (<code>-L</code>):</strong> <code>ssh -L localPort:targetHost:targetPort user@sshServer</code> — verkeer op jouw <code>localhost:localPort</code> gaat via de SSH-server naar <code>targetHost:targetPort</code>.</li>
+  <li><strong>Remote Port Forwarding (<code>-R</code>):</strong> <code>ssh -R remotePort:localTarget:targetPort user@sshServer</code> — verkeer op de remote server op <code>remotePort</code> wordt via jouw client doorgestuurd naar <code>localTarget:targetPort</code>.</li>
+</ul>
+
+<h3>2. SSH Key Derivation (RFC 4253, <code>session3/SSH</code>)</h3>
+<div class="formula">H = SHA256(str(V_C) || str(V_S) || str(I_C) || str(I_S) || str(K_S) || mpint(e) || mpint(f) || mpint(K))</div>
+<ul>
+  <li><strong>Key letters:</strong> <code>A</code> = IV c2s, <code>B</code> = IV s2c, <code>C</code> = Enc key c2s, <code>D</code> = Enc key s2c, <code>E</code> = MAC key c2s, <code>F</code> = MAC key s2c.</li>
+  <li><strong>Formule per sleutel:</strong> <code>K1 = H(mpint(K) || H || letter || session_id)</code>; indien langer nodig: <code>K2 = H(mpint(K) || H || K1)</code>, enz. (<code>session_id = H</code> van eerste KEX).</li>
+  <li><strong>Message types:</strong> <code>20</code> KEXINIT, <code>21</code> NEWKEYS, <code>30</code> KEXDH_INIT (<code>e</code>), <code>31</code> KEXDH_REPLY (<code>K_S, f, sig</code>), <code>94</code> CHANNEL_DATA.</li>
+</ul>
+<div class="code-block"><div class="code-bar"><span>SSH string/mpint encoding, key derivation &amp; AES-CTR decryptie (SSH)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import struct, hashlib
+from Crypto.Cipher import AES
+from Crypto.Util import Counter
+
+def ssh_string(b: bytes) -&gt; bytes:
+    return struct.pack(&quot;&gt;I&quot;, len(b)) + b
+
+def ssh_mpint(n: int) -&gt; bytes:
+    if n == 0:
+        return struct.pack(&quot;&gt;I&quot;, 0)
+    b = n.to_bytes((n.bit_length() + 7) // 8, &quot;big&quot;)
+    if b[0] &amp; 0x80:
+        b = b&quot;\x00&quot; + b
+    return struct.pack(&quot;&gt;I&quot;, len(b)) + b
+
+def derive_ssh_key(K: int, H: bytes, letter: bytes, session_id: bytes, length: int) -&gt; bytes:
+    key = hashlib.sha256(ssh_mpint(K) + H + letter + session_id).digest()
+    while len(key) &lt; length:
+        key += hashlib.sha256(ssh_mpint(K) + H + key).digest()
+    return key[:length]
+
+# Voorbeeld s2c decryptie (aes128-ctr + hmac-sha2-256 -&gt; 32B MAC):
+# iv_s2c  = derive_ssh_key(K, H, b&quot;B&quot;, H, 16)
+# key_s2c = derive_ssh_key(K, H, b&quot;D&quot;, H, 16)
+# ctr = Counter.new(128, initial_value=int.from_bytes(iv_s2c, &quot;big&quot;))
+# cipher = AES.new(key_s2c, AES.MODE_CTR, counter=ctr)
+# Per pakket: decrypt 4B pkt_len -&gt; decrypt pkt_len bytes -&gt; skip 32B MAC -&gt; strip pad_len!</code></pre></div>
+    <div class="tags-line">Tags: ssh, kexinit, kexdh, newkeys, bsgs, aes-ctr, mpint, port forwarding, tunnel, scapy</div>
+  </div>
+</article>
+
+<article class="card" id="net-pgp" data-cat="network" data-tags="pgp openpgp gpg smime email web of trust signature detached compression tampered vault">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>✉️ Email Security: PGP vs S/MIME, Detached Signatures & Web of Trust</h2>
+      <p class="card-sub">Sign → Compress → Encrypt volgorde, GPG verificatie & Web of Trust (TamperedAttachment, WebOfTrust)</p>
+    </div>
+    <div class="badges"><span class="badge b-net">Part 6</span><span class="badge b-ex">TamperedAttachment</span><span class="badge b-ex">WebOfTrust</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. PGP vs S/MIME (Part 6 slides p. 105–115)</h3>
+<table>
+  <thead>
+    <tr><th>Kenmerk</th><th>PGP / OpenPGP</th><th>S/MIME</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Sleutelcertificatie</strong></td><td><strong>Web of Trust:</strong> gebruikers genereren eigen sleutelpaar en laten het signen door vertrouwde personen (transitieve vertrouwensketen vanaf root).</td><td><strong>Hiërarchische PKI (X.509):</strong> certificaten ondertekend door vertrouwde CA's (aanbevolen door NIST).</td></tr>
+    <tr><td><strong>Sleuteldistributie</strong></td><td>Gebruiker publiceert zelf sleutels (bv. keyservers).</td><td>Certificaat en publieke sleutel worden meegestuurd met elk bericht.</td></tr>
+  </tbody>
+</table>
+
+<h3>2. Waarom gebruikt PGP de volgorde <em>Sign → Compress → Encrypt</em>?</h3>
+<ol>
+  <li><strong>Compressie ná ondertekenen:</strong> ZIP is niet-deterministisch; zo hoeft men bij latere verificatie enkel de ongecomprimeerde tekst + handtekening bij te houden.</li>
+  <li><strong>Compressie vóór encryptie:</strong> verlaagt redundantie in de plaintext en maakt statistische/frequentieanalyse moeilijker.</li>
+  <li><strong>Let op per-artifact integriteit (<code>TamperedAttachment</code>):</strong> een geldige handtekening over <code>message.txt</code> bewijst niets over bijlagen — verifieer élk bestand apart!</li>
+</ol>
+<div class="code-block"><div class="code-bar"><span>Geïsoleerde GPG Detached Signature Verificatie &amp; Web-of-Trust inspectie</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import os, subprocess, tempfile
+
+def gpg_run(args, gnupghome):
+    env = os.environ.copy()
+    env[&quot;GNUPGHOME&quot;] = gnupghome
+    return subprocess.run([&quot;gpg&quot;, &quot;--batch&quot;, *args], env=env, capture_output=True, text=True)
+
+with tempfile.TemporaryDirectory() as home:
+    # 1. Importeer publieke sleutels (bv. archivist.asc of root.asc + keys/*)
+    gpg_run([&quot;--import&quot;, &quot;archivist.asc&quot;], home)
+
+    # 2. Verifieer detached signature (check op GOODSIG in --status-fd 1)
+    res = gpg_run([&quot;--status-fd&quot;, &quot;1&quot;, &quot;--verify&quot;, &quot;message.txt.sig&quot;, &quot;message.txt&quot;], home)
+    print(&quot;Valid:&quot;, &quot;GOODSIG&quot; in res.stdout)
+
+    # 3. Web of Trust: bekijk geldige signatures tussen sleutels
+    sigs = gpg_run([&quot;--check-sigs&quot;], home)
+    print(sigs.stdout)
+
+    # 4. Inspecteer welke key-id nodig is voor message.asc of in een vault-*.asc zit:
+    pkts = gpg_run([&quot;--list-packets&quot;, &quot;message.asc&quot;], home)
+    print(pkts.stdout)</code></pre></div>
+    <div class="tags-line">Tags: pgp, openpgp, gpg, smime, email, web of trust, signature, detached, compression, tampered, vault</div>
+  </div>
+</article>
+
+<article class="card" id="net-firewall" data-cat="network" data-tags="firewall iptables packet filtering stateful proxy dmz ddos syn flood port knocking knockd doorman">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🧱 Firewalls, DDoS & Port Knocking</h2>
+      <p class="card-sub">4 firewall-types, DMZ, packet-filter risico's & knockd-protocol (session3/Doorman)</p>
+    </div>
+    <div class="badges"><span class="badge b-net">Part 6</span><span class="badge b-ex">Doorman</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. Vier Firewall-types (Part 6 slides p. 117–134)</h3>
+<ul>
+  <li><strong>Packet Filtering (stateless):</strong> beoordeelt elk IP/TCP/UDP-pakket los op headers (IP, poort, flags). Default policy: <em>whitelisting</em> (default DROP, veiliger) vs <em>blacklisting</em> (default ACCEPT).</li>
+  <li><strong>Stateful Inspection:</strong> houdt tabel bij van actieve uitgaande TCP-verbindingen zodat enkel antwoorden op bestaande sessies (<code>ESTABLISHED,RELATED</code>) terug binnen mogen.</li>
+  <li><strong>Application-level Proxy:</strong> termineert TCP-verbinding en inspecteert applicatielaag-payload (HTTP, SMTP, ...).</li>
+  <li><strong>Circuit-level Proxy:</strong> termineert TCP-verbindingen maar beslist per flow/sessie zonder inhoudelijke inspectie nadien.</li>
+</ul>
+<p><strong>Bekende bedreigingen tegen packet filters &amp; netwerk:</strong> IP address spoofing (mitigatie: drop interne source IP op externe interface), Source routing (drop source-routed pakketten), Tiny fragment (eis minimale TCP-header in fragment 1), SYN flood &amp; ICMP Smurf (DDoS).</p>
+
+<h3>2. Port Knocking (<code>session3/Doorman</code>)</h3>
+<p>Een firewall houdt een poort/endpoint standaard gesloten (<code>DROP</code>) en opent deze pas tijdelijk (<code>cmd_timeout</code>) voor jouw IP nadat je in de juiste volgorde binnen <code>seq_timeout</code> seconden op een vooraf bepaalde reeks poorten klopt (bv. uit <code>/etc/knockd.conf</code>).</p>
+<div class="code-block"><div class="code-bar"><span>HTTP Port Knocking client (session3/Doorman)</span><button class="copy-btn">📋 Kopieer</button></div><pre><code>import requests
+
+BASE_URL = &quot;http://cns-test.idlab.uantwerpen.be&quot;
+SEQUENCE = [9001, 9002, 9003]  # uit /etc/knockd.conf
+
+session = requests.Session()
+for port in SEQUENCE:
+    r = session.get(f&quot;{BASE_URL}/knock/{port}&quot;, timeout=5)
+    print(f&quot;Knock {port}: {r.status_code}&quot;)
+
+# Direct binnen cmd_timeout opvragen:
+flag = session.get(f&quot;{BASE_URL}/flag&quot;, timeout=5)
+print(flag.status_code, flag.text)</code></pre></div>
+    <div class="tags-line">Tags: firewall, iptables, packet filtering, stateful, proxy, dmz, ddos, syn flood, port knocking, knockd, doorman</div>
+  </div>
+</article>
+
+<article class="card" id="net-web" data-cat="network" data-tags="web owasp sql sqlite sqlite_master union parameterized xss stored xss reflected xss catalogue">
+  <div class="card-header">
+    <div class="card-title-wrap">
+      <h2>🌐 Web Application Security: OWASP Top 10, SQL & XSS</h2>
+      <p class="card-sub">Theorie uit Part 6 slides (p. 136–152) + schema-inspectie & preventie (session3/Catalogue)</p>
+    </div>
+    <div class="badges"><span class="badge b-net">Part 6</span><span class="badge b-ex">Catalogue</span></div>
+  </div>
+  <div class="card-body">
+
+<h3>1. Waarom Web Application Security?</h3>
+<p>Firewalls laten HTTP/HTTPS-verkeer (poort 80/443) door en TLS beschermt enkel het transport — applicatielogica blijft kwetsbaar als gebruikersinvoer onveilig verwerkt wordt (OWASP Top 10: o.a. Broken Access Control, Cryptographic Failures, Injection, Insecure Design).</p>
+
+<h3>2. SQL Injection — Concept &amp; Preventie (slides p. 139–143, <code>Catalogue</code>)</h3>
+<ul>
+  <li><strong>Oorzaak:</strong> gebruikersinvoer wordt direct via string-concatenatie in een SQL-query geplakt (bv. <code>WHERE name LIKE '%&lt;input&gt;%'</code>), waardoor de structuur van de query gewijzigd kan worden (bv. boolean conditie, <code>UNION SELECT</code> met gelijk aantal kolommen, of commentaar <code>--</code>).</li>
+  <li><strong>Database metadata-tabellen (theorie):</strong>
+    <ul>
+      <li><strong>SQLite:</strong> tabel <code>sqlite_master</code> bevat kolommen <code>name</code>, <code>type</code>, <code>tbl_name</code> en <code>sql</code> (de volledige <code>CREATE TABLE</code> definitie).</li>
+      <li><strong>MySQL / PostgreSQL:</strong> <code>information_schema.tables</code> en <code>information_schema.columns</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Preventie:</strong> gebruik altijd <strong>parameterized queries / prepared statements</strong> (bv. <code>cursor.execute("SELECT ... WHERE name = ?", (q,))</code>) + strikte inputvalidatie en least-privilege DB-rechten.</li>
+</ul>
+
+<h3>3. Cross-Site Scripting — XSS (slides p. 144–151)</h3>
+<ul>
+  <li><strong>Stored XSS:</strong> schadelijk script wordt permanent opgeslagen op de server (bv. in database/commentaarveld) en uitgevoerd in de browser van elke bezoeker (voorbeeld slides: MySpace Samy worm).</li>
+  <li><strong>Reflected XSS:</strong> invoer uit een request (bv. zoekparameter of 404-pagina) wordt direct ongeëncodeerd teruggegeven in de HTTP-response.</li>
+  <li><strong>Preventie:</strong> contextuele <strong>output encoding</strong> (HTML escaping), inputvalidatie, <code>HttpOnly</code> cookies en Content Security Policy (CSP).</li>
+</ul>
+
+    <div class="tags-line">Tags: web, owasp, sql, sqlite, sqlite_master, union, parameterized, xss, stored xss, reflected xss, catalogue</div>
+  </div>
+</article>
+
+    </div>
+    <div class="empty-state" id="emptyState">
+      Geen resultaten gevonden. Probeer kortere trefwoorden of klik op "Alles".
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  const searchInput = document.getElementById('searchInput');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+  const catPills = Array.from(document.querySelectorAll('.cat-pill'));
+  const matchCount = document.getElementById('matchCount');
+  const emptyState = document.getElementById('emptyState');
+  const activeFilterLabel = document.getElementById('activeFilterLabel');
+  let activeCat = 'all';
+  let allCollapsed = false;
+
+  // Build searchable index per card once
+  const index = cards.map(card => ({
+    el: card,
+    id: card.id,
+    cat: card.dataset.cat,
+    text: (card.dataset.tags + ' ' + card.textContent).toLowerCase()
+  }));
+
+  function applyFilter() {
+    const q = searchInput.value.trim().toLowerCase();
+    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    let visible = 0;
+    const visibleIds = new Set();
+
+    for (const item of index) {
+      const catOk = (activeCat === 'all' || item.cat === activeCat);
+      const textOk = terms.every(t => item.text.includes(t));
+      const show = catOk && textOk;
+      item.el.classList.toggle('hidden', !show);
+      if (show) {
+        visible++;
+        visibleIds.add(item.id);
+      }
+    }
+
+    for (const link of tocLinks) {
+      const targetId = link.getAttribute('href').slice(1);
+      link.classList.toggle('hidden', !visibleIds.has(targetId));
+    }
+
+    matchCount.textContent = `${visible}/${cards.length}`;
+    emptyState.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+
+  catPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      catPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeCat = pill.dataset.cat;
+      activeFilterLabel.textContent = pill.textContent;
+      applyFilter();
+    });
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') ||
+        ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
+    } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+      searchInput.value = '';
+      applyFilter();
+      searchInput.blur();
+    }
+  });
+
+  // Card collapse on header click
+  cards.forEach(card => {
+    const hdr = card.querySelector('.card-header');
+    if (hdr) {
+      hdr.addEventListener('click', () => card.classList.toggle('collapsed'));
+    }
+  });
+
+  // Jump links auto-unhide/switch to All if needed
+  document.querySelectorAll('.jump-link').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target && target.classList.contains('hidden')) {
+        searchInput.value = '';
+        activeCat = 'all';
+        catPills.forEach(p => p.classList.toggle('active', p.dataset.cat === 'all'));
+        applyFilter();
+      }
+      if (target) target.classList.remove('collapsed');
+    });
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const code = btn.closest('.code-block').querySelector('pre code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Gekopieerd';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1400);
+      });
+    });
+  });
+
+  // Toggle tools drawer
+  const utilBtn = document.getElementById('toggleUtilBtn');
+  const utilDrawer = document.getElementById('utilDrawer');
+  utilBtn.addEventListener('click', () => {
+    utilDrawer.classList.toggle('open');
+    utilBtn.classList.toggle('active');
+  });
+
+  // Collapse/Expand all
+  document.getElementById('collapseAllBtn').addEventListener('click', () => {
+    allCollapsed = !allCollapsed;
+    cards.forEach(c => c.classList.toggle('collapsed', allCollapsed));
+  });
+
+  // Theme toggle
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    document.body.classList.toggle('light');
+  });
+
+  applyFilter();
+})();
+
+// Built-in quick utilities
+function cleanHex(s) {
+  return s.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+}
+function hexToBytes(h) {
+  h = cleanHex(h);
+  if (h.length % 2 !== 0) h = '0' + h;
+  const out = new Uint8Array(h.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(h.slice(i*2, i*2+2), 16);
+  return out;
+}
+function bytesToHex(bytes) {
+  return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function b64urlDecode(str) {
+  str = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (str.length % 4) str += '=';
+  return atob(str);
+}
+function runDec(mode) {
+  const v = document.getElementById('decIn').value.trim();
+  const out = document.getElementById('decOut');
+  try {
+    if (mode === 'hex2utf8') {
+      out.textContent = new TextDecoder().decode(hexToBytes(v));
+    } else if (mode === 'utf82hex') {
+      out.textContent = bytesToHex(new TextEncoder().encode(v));
+    } else if (mode === 'b64dec') {
+      out.textContent = b64urlDecode(v);
+    } else if (mode === 'b64enc') {
+      out.textContent = btoa(v).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } else if (mode === 'jwt') {
+      const parts = v.split('.');
+      if (parts.length < 2) throw new Error('Geen geldige JWT (verwacht header.payload.sig)');
+      const h = JSON.stringify(JSON.parse(b64urlDecode(parts[0])), null, 2);
+      const p = JSON.stringify(JSON.parse(b64urlDecode(parts[1])), null, 2);
+      out.textContent = `HEADER:\n${h}\n\nPAYLOAD:\n${p}\n\nSIG: ${parts[2] || '(leeg)'}`;
+    }
+  } catch (err) {
+    out.textContent = 'Fout: ' + err.message;
+  }
+}
+function runXor() {
+  const a = hexToBytes(document.getElementById('xorA').value);
+  const b = hexToBytes(document.getElementById('xorB').value);
+  const out = document.getElementById('xorOut');
+  const len = Math.min(a.length, b.length);
+  const res = new Uint8Array(len);
+  for (let i = 0; i < len; i++) res[i] = a[i] ^ b[i];
+  const ascii = Array.from(res).map(x => (x >= 32 && x < 127) ? String.fromCharCode(x) : '.').join('');
+  out.textContent = `Hex:   ${bytesToHex(res)}\nASCII: ${ascii}`;
+}
+function runNumInfo() {
+  const raw = document.getElementById('numIn').value.trim();
+  const out = document.getElementById('numOut');
+  try {
+    const n = raw.startsWith('0x') || raw.startsWith('0X') ? BigInt(raw) : BigInt(raw);
+    const bin = n.toString(2);
+    const hex = n.toString(16);
+    const bytes = hexToBytes(hex);
+    const ascii = Array.from(bytes).map(x => (x >= 32 && x < 127) ? String.fromCharCode(x) : '.').join('');
+    out.textContent = `Bits: ${bin.length} | Digits: ${n.toString(10).length}\nHex: 0x${hex}\nASCII: ${ascii}`;
+  } catch (err) {
+    out.textContent = 'Fout: ' + err.message;
+  }
+}
+function runPO() {
+  const out = document.getElementById('numOut');
+  try {
+    const c1 = parseInt(cleanHex(document.getElementById('poC1').value), 16);
+    const c1p = parseInt(cleanHex(document.getElementById('poC1p').value), 16);
+    const pad = parseInt(cleanHex(document.getElementById('poPad').value), 16);
+    const i2 = c1p ^ pad;
+    const p2 = c1 ^ i2;
+    const ch = (p2 >= 32 && p2 < 127) ? `'${String.fromCharCode(p2)}'` : '(niet-printbaar)';
+    out.textContent = `I2[L] = 0x${i2.toString(16).padStart(2,'0')}\nP2[L] = 0x${p2.toString(16).padStart(2,'0')}  (${p2})  ${ch}`;
+  } catch (err) {
+    out.textContent = 'Fout: ' + err.message;
+  }
+}
+</script>
+</body>
+</html>
