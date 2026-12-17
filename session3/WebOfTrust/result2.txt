@@ -1,0 +1,464 @@
+Vault 1:
+
+# off=0 ctb=95 tag=5 hlen=3 plen=920
+:secret key packet:
+	version 4, algo 1, created 1796222240, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2047 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1023 bits]
+	checksum: 384d
+	keyid: 98F98BA8F6F5C517
+# off=923 ctb=b4 tag=13 hlen=2 plen=32
+:user ID packet: "WoT Events Team <events@wot.ctf>"
+# off=957 ctb=89 tag=2 hlen=3 plen=338
+:signature packet: algo 1, keyid 98F98BA8F6F5C517
+	version 4, created 1796222240, md5len 0, sigclass 0x13
+	digest algo 10, begin of digest ed ff
+	hashed subpkt 33 len 21 (issuer fpr v4 0595D041A21AC29D7426B93298F98BA8F6F5C517)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 2 (key flags: 2F 04)
+	hashed subpkt 11 len 4 (pref-sym-algos: 9 8 7 2)
+	hashed subpkt 34 len 1 (pref-aead-algos: 2)
+	hashed subpkt 21 len 5 (pref-hash-algos: 10 9 8 11 2)
+	hashed subpkt 22 len 3 (pref-zip-algos: 2 3 1)
+	hashed subpkt 30 len 1 (features: 07)
+	hashed subpkt 23 len 1 (keyserver preferences: 80)
+	subpkt 16 len 8 (issuer key ID 98F98BA8F6F5C517)
+	data: [2047 bits]
+# off=1298 ctb=89 tag=2 hlen=3 plen=307
+:signature packet: algo 1, keyid 22A4061535168455
+	version 4, created 1796222241, md5len 0, sigclass 0x10
+	digest algo 10, begin of digest 04 9e
+	hashed subpkt 33 len 21 (issuer fpr v4 ED5ECD5ABF654E7A17708A5522A4061535168455)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	subpkt 16 len 8 (issuer key ID 22A4061535168455)
+	data: [2046 bits]
+# off=1608 ctb=9d tag=7 hlen=3 plen=920
+:secret sub key packet:
+	version 4, algo 1, created 1796222240, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2045 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1021 bits]
+	checksum: 443e
+	keyid: 48D3465FD563D9B4
+# off=2531 ctb=89 tag=2 hlen=3 plen=620
+:signature packet: algo 1, keyid 98F98BA8F6F5C517
+	version 4, created 1796222240, md5len 0, sigclass 0x18
+	digest algo 10, begin of digest 89 12
+	hashed subpkt 33 len 21 (issuer fpr v4 0595D041A21AC29D7426B93298F98BA8F6F5C517)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 1 (key flags: 2E)
+	subpkt 16 len 8 (issuer key ID 98F98BA8F6F5C517)
+	subpkt 32 len 307 (signature: v4, class 0x19, algo 1, digest algo 10)
+	data: [2048 bits]
+Vault 2:
+
+# off=0 ctb=95 tag=5 hlen=3 plen=920
+:secret key packet:
+	version 4, algo 1, created 1796222240, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2045 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1024 bits]
+	checksum: 48bb
+	keyid: 89CEF46E3EAF4143
+# off=923 ctb=b4 tag=13 hlen=2 plen=35
+:user ID packet: "WoT Level 3 Backup <backup@wot.ctf>"
+# off=960 ctb=89 tag=2 hlen=3 plen=338
+:signature packet: algo 1, keyid 89CEF46E3EAF4143
+	version 4, created 1796222240, md5len 0, sigclass 0x13
+	digest algo 10, begin of digest 5c 25
+	hashed subpkt 33 len 21 (issuer fpr v4 BBC660E43DE2E1E9C5EBC13989CEF46E3EAF4143)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 2 (key flags: 2F 04)
+	hashed subpkt 11 len 4 (pref-sym-algos: 9 8 7 2)
+	hashed subpkt 34 len 1 (pref-aead-algos: 2)
+	hashed subpkt 21 len 5 (pref-hash-algos: 10 9 8 11 2)
+	hashed subpkt 22 len 3 (pref-zip-algos: 2 3 1)
+	hashed subpkt 30 len 1 (features: 07)
+	hashed subpkt 23 len 1 (keyserver preferences: 80)
+	subpkt 16 len 8 (issuer key ID 89CEF46E3EAF4143)
+	data: [2048 bits]
+# off=1301 ctb=89 tag=2 hlen=3 plen=307
+:signature packet: algo 1, keyid 98F98BA8F6F5C517
+	version 4, created 1796222241, md5len 0, sigclass 0x10
+	digest algo 10, begin of digest a4 f9
+	hashed subpkt 33 len 21 (issuer fpr v4 0595D041A21AC29D7426B93298F98BA8F6F5C517)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	subpkt 16 len 8 (issuer key ID 98F98BA8F6F5C517)
+	data: [2047 bits]
+# off=1611 ctb=9d tag=7 hlen=3 plen=920
+:secret sub key packet:
+	version 4, algo 1, created 1796222240, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2044 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1019 bits]
+	checksum: 3f82
+	keyid: B25843A9CB1F53D7
+# off=2534 ctb=89 tag=2 hlen=3 plen=620
+:signature packet: algo 1, keyid 89CEF46E3EAF4143
+	version 4, created 1796222240, md5len 0, sigclass 0x18
+	digest algo 10, begin of digest a0 d0
+	hashed subpkt 33 len 21 (issuer fpr v4 BBC660E43DE2E1E9C5EBC13989CEF46E3EAF4143)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 1 (key flags: 2E)
+	subpkt 16 len 8 (issuer key ID 89CEF46E3EAF4143)
+	subpkt 32 len 307 (signature: v4, class 0x19, algo 1, digest algo 10)
+	data: [2045 bits]
+Vault 3:
+
+# off=0 ctb=95 tag=5 hlen=3 plen=920
+:secret key packet:
+	version 4, algo 1, created 1796222239, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2046 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1022 bits]
+	checksum: 3ddd
+	keyid: 221814FD5B868FC9
+# off=923 ctb=b4 tag=13 hlen=2 plen=37
+:user ID packet: "WoT Level 3 Reviewer <level3@wot.ctf>"
+# off=962 ctb=89 tag=2 hlen=3 plen=338
+:signature packet: algo 1, keyid 221814FD5B868FC9
+	version 4, created 1796222239, md5len 0, sigclass 0x13
+	digest algo 10, begin of digest e6 71
+	hashed subpkt 33 len 21 (issuer fpr v4 37C1270A991F1678154A77AC221814FD5B868FC9)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 2 (key flags: 2F 04)
+	hashed subpkt 11 len 4 (pref-sym-algos: 9 8 7 2)
+	hashed subpkt 34 len 1 (pref-aead-algos: 2)
+	hashed subpkt 21 len 5 (pref-hash-algos: 10 9 8 11 2)
+	hashed subpkt 22 len 3 (pref-zip-algos: 2 3 1)
+	hashed subpkt 30 len 1 (features: 07)
+	hashed subpkt 23 len 1 (keyserver preferences: 80)
+	subpkt 16 len 8 (issuer key ID 221814FD5B868FC9)
+	data: [2048 bits]
+# off=1303 ctb=89 tag=2 hlen=3 plen=307
+:signature packet: algo 1, keyid 5784EB03EF8A60CF
+	version 4, created 1796222241, md5len 0, sigclass 0x10
+	digest algo 10, begin of digest 80 39
+	hashed subpkt 33 len 21 (issuer fpr v4 E7FB3CE8CAEACFC5EB1D7AEA5784EB03EF8A60CF)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	subpkt 16 len 8 (issuer key ID 5784EB03EF8A60CF)
+	data: [2046 bits]
+# off=1613 ctb=9d tag=7 hlen=3 plen=920
+:secret sub key packet:
+	version 4, algo 1, created 1796222239, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2045 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1023 bits]
+	checksum: 43b9
+	keyid: A30A677CFFFC707D
+# off=2536 ctb=89 tag=2 hlen=3 plen=620
+:signature packet: algo 1, keyid 221814FD5B868FC9
+	version 4, created 1796222239, md5len 0, sigclass 0x18
+	digest algo 10, begin of digest ed e9
+	hashed subpkt 33 len 21 (issuer fpr v4 37C1270A991F1678154A77AC221814FD5B868FC9)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 1 (key flags: 2E)
+	subpkt 16 len 8 (issuer key ID 221814FD5B868FC9)
+	subpkt 32 len 307 (signature: v4, class 0x19, algo 1, digest algo 10)
+	data: [2046 bits]
+Vault 4:
+
+# off=0 ctb=95 tag=5 hlen=3 plen=920
+:secret key packet:
+	version 4, algo 1, created 1796222237, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2046 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1022 bits]
+	checksum: 3b37
+	keyid: CD8F65DEE2610F1E
+# off=923 ctb=b4 tag=13 hlen=2 plen=33
+:user ID packet: "WoT Root Authority <root@wot.ctf>"
+# off=958 ctb=89 tag=2 hlen=3 plen=338
+:signature packet: algo 1, keyid CD8F65DEE2610F1E
+	version 4, created 1796222237, md5len 0, sigclass 0x13
+	digest algo 10, begin of digest 64 ae
+	hashed subpkt 33 len 21 (issuer fpr v4 777794A596D47B7CD021CEA3CD8F65DEE2610F1E)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 2 (key flags: 2F 04)
+	hashed subpkt 11 len 4 (pref-sym-algos: 9 8 7 2)
+	hashed subpkt 34 len 1 (pref-aead-algos: 2)
+	hashed subpkt 21 len 5 (pref-hash-algos: 10 9 8 11 2)
+	hashed subpkt 22 len 3 (pref-zip-algos: 2 3 1)
+	hashed subpkt 30 len 1 (features: 07)
+	hashed subpkt 23 len 1 (keyserver preferences: 80)
+	subpkt 16 len 8 (issuer key ID CD8F65DEE2610F1E)
+	data: [2047 bits]
+# off=1299 ctb=9d tag=7 hlen=3 plen=920
+:secret sub key packet:
+	version 4, algo 1, created 1796222237, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2046 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1022 bits]
+	checksum: 3e22
+	keyid: 8C8A13634A473A34
+# off=2222 ctb=89 tag=2 hlen=3 plen=620
+:signature packet: algo 1, keyid CD8F65DEE2610F1E
+	version 4, created 1796222237, md5len 0, sigclass 0x18
+	digest algo 10, begin of digest 1b 41
+	hashed subpkt 33 len 21 (issuer fpr v4 777794A596D47B7CD021CEA3CD8F65DEE2610F1E)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 1 (key flags: 2E)
+	subpkt 16 len 8 (issuer key ID CD8F65DEE2610F1E)
+	subpkt 32 len 307 (signature: v4, class 0x19, algo 1, digest algo 10)
+	data: [2045 bits]
+Vault 5:
+
+# off=0 ctb=95 tag=5 hlen=3 plen=920
+:secret key packet:
+	version 4, algo 1, created 1796222239, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2047 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1022 bits]
+	checksum: 3c8b
+	keyid: 22A4061535168455
+# off=923 ctb=b4 tag=13 hlen=2 plen=34
+:user ID packet: "WoT Legacy Signer <legacy@wot.ctf>"
+# off=959 ctb=89 tag=2 hlen=3 plen=338
+:signature packet: algo 1, keyid 22A4061535168455
+	version 4, created 1796222239, md5len 0, sigclass 0x13
+	digest algo 10, begin of digest e9 10
+	hashed subpkt 33 len 21 (issuer fpr v4 ED5ECD5ABF654E7A17708A5522A4061535168455)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 2 (key flags: 2F 04)
+	hashed subpkt 11 len 4 (pref-sym-algos: 9 8 7 2)
+	hashed subpkt 34 len 1 (pref-aead-algos: 2)
+	hashed subpkt 21 len 5 (pref-hash-algos: 10 9 8 11 2)
+	hashed subpkt 22 len 3 (pref-zip-algos: 2 3 1)
+	hashed subpkt 30 len 1 (features: 07)
+	hashed subpkt 23 len 1 (keyserver preferences: 80)
+	subpkt 16 len 8 (issuer key ID 22A4061535168455)
+	data: [2048 bits]
+# off=1300 ctb=89 tag=2 hlen=3 plen=307
+:signature packet: algo 1, keyid D591A425AB73CF88
+	version 4, created 1796222241, md5len 0, sigclass 0x10
+	digest algo 10, begin of digest 2d 86
+	hashed subpkt 33 len 21 (issuer fpr v4 E8E4728F296116EDB26F1478D591A425AB73CF88)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	subpkt 16 len 8 (issuer key ID D591A425AB73CF88)
+	data: [2048 bits]
+# off=1610 ctb=9d tag=7 hlen=3 plen=920
+:secret sub key packet:
+	version 4, algo 1, created 1796222239, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2043 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1024 bits]
+	checksum: 3c1d
+	keyid: ADB3CE8C00BB0729
+# off=2533 ctb=89 tag=2 hlen=3 plen=620
+:signature packet: algo 1, keyid 22A4061535168455
+	version 4, created 1796222239, md5len 0, sigclass 0x18
+	digest algo 10, begin of digest b9 15
+	hashed subpkt 33 len 21 (issuer fpr v4 ED5ECD5ABF654E7A17708A5522A4061535168455)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 1 (key flags: 2E)
+	subpkt 16 len 8 (issuer key ID 22A4061535168455)
+	subpkt 32 len 307 (signature: v4, class 0x19, algo 1, digest algo 10)
+	data: [2048 bits]
+Vault 6:
+
+# off=0 ctb=95 tag=5 hlen=3 plen=920
+:secret key packet:
+	version 4, algo 1, created 1796222239, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2047 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1022 bits]
+	checksum: 4afb
+	keyid: D591A425AB73CF88
+# off=923 ctb=b4 tag=13 hlen=2 plen=35
+:user ID packet: "WoT Archive Mirror <mirror@wot.ctf>"
+# off=960 ctb=89 tag=2 hlen=3 plen=338
+:signature packet: algo 1, keyid D591A425AB73CF88
+	version 4, created 1796222239, md5len 0, sigclass 0x13
+	digest algo 10, begin of digest 91 83
+	hashed subpkt 33 len 21 (issuer fpr v4 E8E4728F296116EDB26F1478D591A425AB73CF88)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 2 (key flags: 2F 04)
+	hashed subpkt 11 len 4 (pref-sym-algos: 9 8 7 2)
+	hashed subpkt 34 len 1 (pref-aead-algos: 2)
+	hashed subpkt 21 len 5 (pref-hash-algos: 10 9 8 11 2)
+	hashed subpkt 22 len 3 (pref-zip-algos: 2 3 1)
+	hashed subpkt 30 len 1 (features: 07)
+	hashed subpkt 23 len 1 (keyserver preferences: 80)
+	subpkt 16 len 8 (issuer key ID D591A425AB73CF88)
+	data: [2048 bits]
+# off=1301 ctb=89 tag=2 hlen=3 plen=307
+:signature packet: algo 1, keyid 89CEF46E3EAF4143
+	version 4, created 1796222241, md5len 0, sigclass 0x10
+	digest algo 10, begin of digest fc d8
+	hashed subpkt 33 len 21 (issuer fpr v4 BBC660E43DE2E1E9C5EBC13989CEF46E3EAF4143)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	subpkt 16 len 8 (issuer key ID 89CEF46E3EAF4143)
+	data: [2047 bits]
+# off=1611 ctb=9d tag=7 hlen=3 plen=920
+:secret sub key packet:
+	version 4, algo 1, created 1796222239, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2041 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1024 bits]
+	checksum: 4499
+	keyid: 4CCEBF74E540C3C5
+# off=2534 ctb=89 tag=2 hlen=3 plen=620
+:signature packet: algo 1, keyid D591A425AB73CF88
+	version 4, created 1796222239, md5len 0, sigclass 0x18
+	digest algo 10, begin of digest 31 92
+	hashed subpkt 33 len 21 (issuer fpr v4 E8E4728F296116EDB26F1478D591A425AB73CF88)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 1 (key flags: 2E)
+	subpkt 16 len 8 (issuer key ID D591A425AB73CF88)
+	subpkt 32 len 307 (signature: v4, class 0x19, algo 1, digest algo 10)
+	data: [2048 bits]
+Vault 7:
+
+# off=0 ctb=95 tag=5 hlen=3 plen=920
+:secret key packet:
+	version 4, algo 1, created 1796222238, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2047 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1022 bits]
+	checksum: 44f7
+	keyid: 5784EB03EF8A60CF
+# off=923 ctb=b4 tag=13 hlen=2 plen=37
+:user ID packet: "WoT Level 2 Reviewer <level2@wot.ctf>"
+# off=962 ctb=89 tag=2 hlen=3 plen=338
+:signature packet: algo 1, keyid 5784EB03EF8A60CF
+	version 4, created 1796222238, md5len 0, sigclass 0x13
+	digest algo 10, begin of digest 5f 66
+	hashed subpkt 33 len 21 (issuer fpr v4 E7FB3CE8CAEACFC5EB1D7AEA5784EB03EF8A60CF)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 2 (key flags: 2F 04)
+	hashed subpkt 11 len 4 (pref-sym-algos: 9 8 7 2)
+	hashed subpkt 34 len 1 (pref-aead-algos: 2)
+	hashed subpkt 21 len 5 (pref-hash-algos: 10 9 8 11 2)
+	hashed subpkt 22 len 3 (pref-zip-algos: 2 3 1)
+	hashed subpkt 30 len 1 (features: 07)
+	hashed subpkt 23 len 1 (keyserver preferences: 80)
+	subpkt 16 len 8 (issuer key ID 5784EB03EF8A60CF)
+	data: [2046 bits]
+# off=1303 ctb=89 tag=2 hlen=3 plen=307
+:signature packet: algo 1, keyid 25B0E4D7467A0586
+	version 4, created 1796222241, md5len 0, sigclass 0x10
+	digest algo 10, begin of digest c5 3f
+	hashed subpkt 33 len 21 (issuer fpr v4 E7044A8964C048574FBC114825B0E4D7467A0586)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	subpkt 16 len 8 (issuer key ID 25B0E4D7467A0586)
+	data: [2048 bits]
+# off=1613 ctb=9d tag=7 hlen=3 plen=920
+:secret sub key packet:
+	version 4, algo 1, created 1796222238, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2046 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1021 bits]
+	checksum: 42de
+	keyid: 9C5B2C210D1D0F1E
+# off=2536 ctb=89 tag=2 hlen=3 plen=620
+:signature packet: algo 1, keyid 5784EB03EF8A60CF
+	version 4, created 1796222238, md5len 0, sigclass 0x18
+	digest algo 10, begin of digest ec a1
+	hashed subpkt 33 len 21 (issuer fpr v4 E7FB3CE8CAEACFC5EB1D7AEA5784EB03EF8A60CF)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 1 (key flags: 2E)
+	subpkt 16 len 8 (issuer key ID 5784EB03EF8A60CF)
+	subpkt 32 len 307 (signature: v4, class 0x19, algo 1, digest algo 10)
+	data: [2048 bits]
+Vault 8:
+
+# off=0 ctb=95 tag=5 hlen=3 plen=920
+:secret key packet:
+	version 4, algo 1, created 1796222238, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2047 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1023 bits]
+	checksum: 49b5
+	keyid: 25B0E4D7467A0586
+# off=923 ctb=b4 tag=13 hlen=2 plen=37
+:user ID packet: "WoT Level 1 Reviewer <level1@wot.ctf>"
+# off=962 ctb=89 tag=2 hlen=3 plen=338
+:signature packet: algo 1, keyid 25B0E4D7467A0586
+	version 4, created 1796222238, md5len 0, sigclass 0x13
+	digest algo 10, begin of digest 1b 64
+	hashed subpkt 33 len 21 (issuer fpr v4 E7044A8964C048574FBC114825B0E4D7467A0586)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 2 (key flags: 2F 04)
+	hashed subpkt 11 len 4 (pref-sym-algos: 9 8 7 2)
+	hashed subpkt 34 len 1 (pref-aead-algos: 2)
+	hashed subpkt 21 len 5 (pref-hash-algos: 10 9 8 11 2)
+	hashed subpkt 22 len 3 (pref-zip-algos: 2 3 1)
+	hashed subpkt 30 len 1 (features: 07)
+	hashed subpkt 23 len 1 (keyserver preferences: 80)
+	subpkt 16 len 8 (issuer key ID 25B0E4D7467A0586)
+	data: [2048 bits]
+# off=1303 ctb=89 tag=2 hlen=3 plen=307
+:signature packet: algo 1, keyid CD8F65DEE2610F1E
+	version 4, created 1796222241, md5len 0, sigclass 0x10
+	digest algo 10, begin of digest c4 5c
+	hashed subpkt 33 len 21 (issuer fpr v4 777794A596D47B7CD021CEA3CD8F65DEE2610F1E)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	subpkt 16 len 8 (issuer key ID CD8F65DEE2610F1E)
+	data: [2048 bits]
+# off=1613 ctb=9d tag=7 hlen=3 plen=920
+:secret sub key packet:
+	version 4, algo 1, created 1796222238, expires 0
+	pkey[0]: [2048 bits]
+	pkey[1]: [17 bits]
+	skey[2]: [2045 bits]
+	skey[3]: [1024 bits]
+	skey[4]: [1024 bits]
+	skey[5]: [1021 bits]
+	checksum: 3660
+	keyid: F76850ECE161A450
+# off=2536 ctb=89 tag=2 hlen=3 plen=620
+:signature packet: algo 1, keyid 25B0E4D7467A0586
+	version 4, created 1796222238, md5len 0, sigclass 0x18
+	digest algo 10, begin of digest 3b 89
+	hashed subpkt 33 len 21 (issuer fpr v4 E7044A8964C048574FBC114825B0E4D7467A0586)
+	hashed subpkt 2 len 4 (sig created 2026-12-02)
+	hashed subpkt 27 len 1 (key flags: 2E)
+	subpkt 16 len 8 (issuer key ID 25B0E4D7467A0586)
+	subpkt 32 len 307 (signature: v4, class 0x19, algo 1, digest algo 10)
+	data: [2047 bits]
